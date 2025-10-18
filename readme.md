@@ -1,196 +1,90 @@
+# RaceLang Compiler (LLVMSharp Backend)
 
+## Overview
 
+This project is a **compiled domain-specific language (DSL)** for **RaceLang**, designed for physics simulation, game logic, and rendering.
 
-# RaceLang
+Originally, the code generation was implemented in **C**, but the backend has now been rewritten using **LLVMSharp** in C#. This allows RaceLang programs to be **compiled directly to LLVM IR**, enabling:
 
-**RaceLang** is an experimental programming language designed for modeling racing-related objects such as cars, engines, tracks, and races. The project is currently in early development and focuses on creating an **Abstract Syntax Tree (AST)** and a **minimal code generation system** targeting C.  
-
-RaceLang is intended as a learning and prototyping platform for language design, AST manipulation, and code generation.
+- Optimized machine code via LLVM.
+- Vector types (`vec3`) and structured types.
+- Efficient handling of global variables, structs, and functions.
+- Strong type safety and easier integration with .NET projects.
 
 ---
 
 ## Features
 
-### Abstract Syntax Tree (AST)
-RaceLang uses a rich AST representation to model the language’s structure. Current nodes include:
-
-- **Literals**: number, string, boolean  
-- **Identifiers** and variables  
-- **Unary and binary expressions**  
-- **Function declarations and calls**  
-- **Struct declarations** and **instances** (Car, Engine, Track, Race)  
-- **System declarations** (experimental)  
-- **Statements**: `if`, `for` loops (traditional and `for-in`), `return`  
-- **Blocks** and **component lists**  
-
-### AST Visitor
-A visitor pattern is implemented for traversing the AST, which allows:
-
-- Inspection of AST nodes  
-- Transformation of nodes  
-- Code generation  
-
-### Minimal C Code Generation
-RaceLang currently supports generating C code for:
-
-- **Struct declarations**  
-- **Struct instances** with initialization  
-- **Basic type mapping** from RaceLang types to C types:
-  - `i32` → `int`
-  - `f32` → `float`
-  - `string` → `char*`  
-- **Function declarations**  
-- **Variable declarations** and simple expressions  
-- **Function calls**, including a built-in `println` mapped to `printf`  
-
-#### Example: Struct Declaration in RaceLang
-```rs
-struct Engine {
-    horsepower: i32;
-    torque: f32;
-};
-```
-
-Generated C code:
-
-```c
-typedef struct {
-    int horsepower;
-    float torque;
-} Engine;
-```
-
-#### Example: Instance Initialization
-
-```rs
-Engine myEngine = {
-    horsepower: 450,
-    torque: 550.5
-};
-```
-
-Generated C code:
-
-```c
-Engine myEngine = {
-    .horsepower = 450,
-    .torque = 550.5
-};
-```
-
-#### Example: Function Call
-
-```rs
-println("Horsepower: ", myEngine.horsepower);
-```
-
-Generated C code:
-
-```c
-printf("Horsepower: %d\n", myEngine.horsepower);
-```
-
----
-
-## Current Project Status
-
-* **AST**: Almost complete, supports most language constructs
-* **AST Visitor**: Fully implemented with debugging support
-* **Codegen**: Minimal but functional for structs, instances, functions, and simple expressions
-* **Parser**: Based on ANTLR, supports the current syntax of RaceLang
-
----
-
-## Roadmap
-
-* Extend type mapping and support for more RaceLang types
-* Implement full expression evaluation in codegen
-* Support complex function calls and member access chains
-* Add testing framework for AST and code generation
-* Develop module system and imports support
-* Expand language features (loops, conditionals, and systems)
-
----
-
-## Requirements
-
-* **.NET 8 SDK** (or later)
-* **Antlr4.Runtime**
-* Standard C# libraries: `System.Text`, `System.Collections.Generic`, etc.
+- ANTLR-generated parser for RaceLang grammar.
+- AST representation of programs.
+- LLVMSharp-based compiled code generation (`CodeGenLLVM`).
+- Support for:
+  - Struct declarations
+  - Engine instances
+  - Function declarations
+  - Member access and expressions
+- Basic runtime support for physics and rendering simulation.
+- Technical documentation included for reference and extension.
 
 ---
 
 ## Getting Started
 
-Clone the repository and build it using .NET CLI:
+1. Clone the repository:
 
 ```bash
 git clone https://github.com/grzesiekmq/race-lang.git
 cd race-lang
+```
+
+2. Build the project using .NET 8:
+```
 dotnet build
-dotnet run
 ```
 
-You can then parse RaceLang source files and generate C code using the provided AST and CodeGen classes.
-
-
-
-## 💻 Usage Example
-
-After building `racec`, you can compile RaceLang source files to C code with:
-
-```bash
-# Compile a single RaceLang file
-racec test.race -o test
-
-
-# then run 
-./test
+3. Run examples:
+```
+dotnet run --project CompilerDemo
 ```
 
-Example  
-Given a RaceLang source file engine.race:
+4. Modify or extend CodeGenLLVM.cs for your own LLVM IR generation needs.
 
-```rs
+# Migration Notes (C → LLVMSharp)
 
-struct Engine {
-    horsepower: i32;
-    torque: f32;
-};
+- All previous C codegen modules are deprecated.
 
-Engine myEngine = {
-    horsepower: 450,
-    torque: 550.5
-};
+- LLVMSharp enables direct LLVM IR generation from the AST in C#.
 
-println("Horsepower: ", myEngine.horsepower);
-```
+- Structs, global variables, and functions are now managed in C# dictionaries (structTypes and locals) instead of static C structures.
 
-Running:
+- Type mapping is centralized in MapType() for easy extension.
 
-```bash
+- Entry points for code generation include GenExpr(), GenEngineInstance(), and GenFnDecl().
 
-racec engine.race -o engine
+- Ensure proper initialization of LLVMBuilder and module before invoking codegen.
 
-./engine
-```
+# Contributing
 
-Will output:
+To contribute:
 
-```makefile
+1. Create a feature branch (git checkout -b feature/xyz)
 
-Horsepower: 450
-```
+2. Implement your changes in C# using LLVMSharp.
 
-This demonstrates how racec transforms RaceLang code into valid C code, ready to be compiled and executed.
+3. Add tests for code generation.
 
----
+4. Submit a pull request.
 
-## Contributing
+ 
 
-Contributions are welcome! Currently, the project is experimental, and any improvements to the AST, visitor, or code generation are highly appreciated.
+ 
+# References
 
----
+LLVMSharp
+
+LLVM Documentation
+
+ANTLR Grammar for RaceLang
 
 ## License
 
