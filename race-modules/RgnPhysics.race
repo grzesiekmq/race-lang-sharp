@@ -1,0 +1,70 @@
+module RgnPhysics
+
+car carInstance { }
+
+fn Car.MpsToKmh(carInstance: Car, speed: f32) -> i32 {
+    return (int)(speed * 3.6);
+}
+
+fn Car.MToKm(carInstance: Car, distance: f32) -> f32 {
+    return distance / 1000;
+}
+
+fn Car.KmhToMph(carInstance: Car, speed: i32) -> i32 {
+    return (int)(speed / 1.61);
+}
+
+fn Car.MphToKmh(carInstance: Car, speed: i32) -> i32 {
+    return (int)(speed * 1.61);
+}
+
+fn Car.Accelerate(carInstance: Car, engineForce: i32) -> void {
+    rb.AddForce(engineForce);
+}
+
+fn Car.Brake(carInstance: Car, brakeForce: i32) -> void {
+    rb.AddForce(brakeForce);
+}
+
+fn Car.SteerLeft(carInstance: Car, torque: i32) -> void {
+    rb.AddTorque(torque * -1);
+}
+
+fn Car.SteerRight(carInstance: Car, torque: i32) -> void {
+    rb.AddTorque(torque);
+}
+
+engine engineInstance { }
+
+fn Engine.Update(engineInstance: Engine, dt: f32, throttle: f32) -> void {
+    let maxTorque: f32 = GetTorque(rpm);
+    throttle = Maths.Clamp(throttle, 0.0f, 1.0f);
+    let engineTorque: f32 = maxTorque * throttle;
+    rpm += (engineTorque / inertia) * dt;
+    rpm = Maths.Clamp(rpm, idleRpm, maxRpm);
+    outputTorque = engineTorque;
+}
+
+struct Wheel {
+    radius: f32
+    angularVel: f32
+}
+
+let wheel_example = Wheel {
+    radius: 0.0,
+    angularVel: 0.0,
+}
+
+fn Wheel.ApplyEngineTorque(wheel: Wheel, torque: f32) -> void {
+    let ci: RigidBodyConstructionInfo = new RigidBodyConstructionInfo(mass, new DefaultMotionState(),
+               new CylinderShape(0.5f, 0.5f, 0.5f));
+    rigid = new Rigid(ci);
+    engineTorque = torque;
+    Fx = engineTorque / radius;
+    rigid.AddForce(Fx);
+}
+
+fn Wheel.Update(wheel: Wheel, dt: f32) -> void {
+    angularVel += (engineTorque / inertia) * dt;
+}
+
