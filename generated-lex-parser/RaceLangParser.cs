@@ -42,50 +42,56 @@ public partial class RaceLangParser : Parser {
 		T__17=18, T__18=19, T__19=20, T__20=21, T__21=22, T__22=23, T__23=24, 
 		T__24=25, T__25=26, T__26=27, T__27=28, T__28=29, T__29=30, T__30=31, 
 		T__31=32, T__32=33, T__33=34, T__34=35, T__35=36, T__36=37, T__37=38, 
-		STRUCT=39, CAR=40, ENGINE=41, TRACK=42, RACE=43, FN=44, LET=45, MUT=46, 
-		RETURN=47, IF=48, ELSE=49, FOR=50, IN=51, PARALLEL=52, QUERY=53, IMPORT=54, 
-		MODULE=55, SHADER_AT=56, BOOL=57, STRING=58, NUMBER=59, UNIT=60, IDENTIFIER=61, 
-		WS=62, COMMENT=63;
+		STRUCT=39, CAR=40, ENGINE=41, TRACK=42, RACE=43, FN=44, EXTERN=45, ENUM=46, 
+		TYPE=47, LET=48, MUT=49, RETURN=50, IF=51, ELSE=52, FOR=53, IN=54, PARALLEL=55, 
+		QUERY=56, IMPORT=57, MODULE=58, SHADER_AT=59, VEC2=60, VEC3=61, VEC4=62, 
+		MAT2=63, MAT3=64, MAT4=65, BOOL_TYPE=66, BOOL_LITERAL=67, STRING=68, NUMBER=69, 
+		IDENTIFIER=70, WS=71, COMMENT=72;
 	public const int
 		RULE_name_token = 0, RULE_program = 1, RULE_module = 2, RULE_import_stmt = 3, 
-		RULE_top_level = 4, RULE_top_level_item = 5, RULE_struct_decl = 6, RULE_field_decl = 7, 
-		RULE_type = 8, RULE_system_decl = 9, RULE_param_list = 10, RULE_param = 11, 
-		RULE_component_list = 12, RULE_car_instance = 13, RULE_engine_instance = 14, 
-		RULE_track_instance = 15, RULE_race_instance = 16, RULE_field_value = 17, 
-		RULE_function_decl = 18, RULE_block = 19, RULE_statement = 20, RULE_var_decl_stmt = 21, 
-		RULE_lvalue = 22, RULE_assignment = 23, RULE_if_stmt = 24, RULE_for_stmt = 25, 
-		RULE_expression_stmt = 26, RULE_return_stmt = 27, RULE_expression = 28, 
-		RULE_expr1 = 29, RULE_expr2 = 30, RULE_expr3 = 31, RULE_expr4 = 32, RULE_postfix_expr = 33, 
-		RULE_postfix_op = 34, RULE_arg_list = 35, RULE_primary_expr = 36, RULE_literal = 37, 
-		RULE_array_expr = 38, RULE_struct_init = 39, RULE_init_field = 40, RULE_shader_decl = 41, 
-		RULE_shader_type = 42;
+		RULE_top_level_item = 4, RULE_struct_decl = 5, RULE_field_decl = 6, RULE_enum_decl = 7, 
+		RULE_enum_member = 8, RULE_type_alias = 9, RULE_type = 10, RULE_system_decl = 11, 
+		RULE_param_list = 12, RULE_param = 13, RULE_component_list = 14, RULE_car_instance = 15, 
+		RULE_engine_instance = 16, RULE_track_instance = 17, RULE_race_instance = 18, 
+		RULE_field_value = 19, RULE_extern_fn = 20, RULE_function_decl = 21, RULE_block = 22, 
+		RULE_statement = 23, RULE_var_decl_stmt = 24, RULE_lvalue = 25, RULE_assignment = 26, 
+		RULE_if_stmt = 27, RULE_for_stmt = 28, RULE_expression_stmt = 29, RULE_return_stmt = 30, 
+		RULE_expression = 31, RULE_expr1 = 32, RULE_expr2 = 33, RULE_expr3 = 34, 
+		RULE_expr4 = 35, RULE_postfix_expr = 36, RULE_postfix_op = 37, RULE_arg_list = 38, 
+		RULE_primary_expr = 39, RULE_type_constructor = 40, RULE_literal = 41, 
+		RULE_array_expr = 42, RULE_struct_init = 43, RULE_init_field = 44, RULE_shader_decl = 45, 
+		RULE_shader_type = 46;
 	public static readonly string[] ruleNames = {
-		"name_token", "program", "module", "import_stmt", "top_level", "top_level_item", 
-		"struct_decl", "field_decl", "type", "system_decl", "param_list", "param", 
-		"component_list", "car_instance", "engine_instance", "track_instance", 
-		"race_instance", "field_value", "function_decl", "block", "statement", 
-		"var_decl_stmt", "lvalue", "assignment", "if_stmt", "for_stmt", "expression_stmt", 
-		"return_stmt", "expression", "expr1", "expr2", "expr3", "expr4", "postfix_expr", 
-		"postfix_op", "arg_list", "primary_expr", "literal", "array_expr", "struct_init", 
-		"init_field", "shader_decl", "shader_type"
+		"name_token", "program", "module", "import_stmt", "top_level_item", "struct_decl", 
+		"field_decl", "enum_decl", "enum_member", "type_alias", "type", "system_decl", 
+		"param_list", "param", "component_list", "car_instance", "engine_instance", 
+		"track_instance", "race_instance", "field_value", "extern_fn", "function_decl", 
+		"block", "statement", "var_decl_stmt", "lvalue", "assignment", "if_stmt", 
+		"for_stmt", "expression_stmt", "return_stmt", "expression", "expr1", "expr2", 
+		"expr3", "expr4", "postfix_expr", "postfix_op", "arg_list", "primary_expr", 
+		"type_constructor", "literal", "array_expr", "struct_init", "init_field", 
+		"shader_decl", "shader_type"
 	};
 
 	private static readonly string[] _LiteralNames = {
-		null, "';'", "'{'", "'}'", "':'", "'i32'", "'f32'", "'vec2'", "'vec3'", 
-		"'vec4'", "'quat'", "'void'", "'system'", "'('", "')'", "','", "'->'", 
-		"'='", "'.'", "'+='", "'-='", "'*='", "'/='", "'*'", "'/'", "'+'", "'-'", 
-		"'=='", "'!='", "'<'", "'>'", "'<='", "'>='", "'!'", "'['", "']'", "'vertex'", 
+		null, "';'", "'{'", "'}'", "':'", "','", "'='", "'i32'", "'f32'", "'u32'", 
+		"'u64'", "'quat'", "'void'", "'*'", "'[]'", "'system'", "'('", "')'", 
+		"'->'", "'.'", "'+='", "'-='", "'*='", "'/='", "'/'", "'+'", "'-'", "'=='", 
+		"'!='", "'<'", "'>'", "'<='", "'>='", "'!'", "'['", "']'", "'vertex'", 
 		"'fragment'", "'compute'", "'struct'", "'car'", "'engine'", "'track'", 
-		"'race'", "'fn'", "'let'", "'mut'", "'return'", "'if'", "'else'", "'for'", 
-		"'in'", "'parallel'", "'query'", "'import'", "'module'", "'@shader'"
+		"'race'", "'fn'", "'extern'", "'enum'", "'type'", "'let'", "'mut'", "'return'", 
+		"'if'", "'else'", "'for'", "'in'", "'parallel'", "'query'", "'import'", 
+		"'module'", "'@shader'", "'vec2'", "'vec3'", "'vec4'", "'mat2'", "'mat3'", 
+		"'mat4'", "'bool'"
 	};
 	private static readonly string[] _SymbolicNames = {
 		null, null, null, null, null, null, null, null, null, null, null, null, 
 		null, null, null, null, null, null, null, null, null, null, null, null, 
 		null, null, null, null, null, null, null, null, null, null, null, null, 
-		null, null, null, "STRUCT", "CAR", "ENGINE", "TRACK", "RACE", "FN", "LET", 
-		"MUT", "RETURN", "IF", "ELSE", "FOR", "IN", "PARALLEL", "QUERY", "IMPORT", 
-		"MODULE", "SHADER_AT", "BOOL", "STRING", "NUMBER", "UNIT", "IDENTIFIER", 
+		null, null, null, "STRUCT", "CAR", "ENGINE", "TRACK", "RACE", "FN", "EXTERN", 
+		"ENUM", "TYPE", "LET", "MUT", "RETURN", "IF", "ELSE", "FOR", "IN", "PARALLEL", 
+		"QUERY", "IMPORT", "MODULE", "SHADER_AT", "VEC2", "VEC3", "VEC4", "MAT2", 
+		"MAT3", "MAT4", "BOOL_TYPE", "BOOL_LITERAL", "STRING", "NUMBER", "IDENTIFIER", 
 		"WS", "COMMENT"
 	};
 	public static readonly IVocabulary DefaultVocabulary = new Vocabulary(_LiteralNames, _SymbolicNames);
@@ -158,9 +164,9 @@ public partial class RaceLangParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 86;
+			State = 94;
 			_la = TokenStream.LA(1);
-			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 2305860051643924480L) != 0)) ) {
+			if ( !(((((_la - 39)) & ~0x3f) == 0 && ((1L << (_la - 39)) & 2147483679L) != 0)) ) {
 			ErrorHandler.RecoverInline(this);
 			}
 			else {
@@ -219,21 +225,21 @@ public partial class RaceLangParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 91;
+			State = 99;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			while (_la==MODULE) {
 				{
 				{
-				State = 88;
+				State = 96;
 				module();
 				}
 				}
-				State = 93;
+				State = 101;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
 			}
-			State = 94;
+			State = 102;
 			Match(Eof);
 			}
 		}
@@ -257,11 +263,11 @@ public partial class RaceLangParser : Parser {
 		[System.Diagnostics.DebuggerNonUserCode] public Import_stmtContext import_stmt(int i) {
 			return GetRuleContext<Import_stmtContext>(i);
 		}
-		[System.Diagnostics.DebuggerNonUserCode] public Top_levelContext[] top_level() {
-			return GetRuleContexts<Top_levelContext>();
+		[System.Diagnostics.DebuggerNonUserCode] public Top_level_itemContext[] top_level_item() {
+			return GetRuleContexts<Top_level_itemContext>();
 		}
-		[System.Diagnostics.DebuggerNonUserCode] public Top_levelContext top_level(int i) {
-			return GetRuleContext<Top_levelContext>(i);
+		[System.Diagnostics.DebuggerNonUserCode] public Top_level_itemContext top_level_item(int i) {
+			return GetRuleContext<Top_level_itemContext>(i);
 		}
 		public ModuleContext(ParserRuleContext parent, int invokingState)
 			: base(parent, invokingState)
@@ -294,38 +300,38 @@ public partial class RaceLangParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 96;
+			State = 104;
 			Match(MODULE);
-			State = 97;
+			State = 105;
 			Match(IDENTIFIER);
-			State = 101;
+			State = 109;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			while (_la==IMPORT) {
 				{
 				{
-				State = 98;
+				State = 106;
 				import_stmt();
 				}
 				}
-				State = 103;
+				State = 111;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
 			}
-			State = 105;
+			State = 113;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			do {
 				{
 				{
-				State = 104;
-				top_level();
+				State = 112;
+				top_level_item();
 				}
 				}
-				State = 107;
+				State = 115;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
-			} while ( (((_la) & ~0x3f) == 0 && ((1L << _la) & 34634616279040L) != 0) );
+			} while ( (((_la) & ~0x3f) == 0 && ((1L << _la) & 576741677524353024L) != 0) );
 			}
 		}
 		catch (RecognitionException re) {
@@ -372,83 +378,12 @@ public partial class RaceLangParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 109;
+			State = 117;
 			Match(IMPORT);
-			State = 110;
+			State = 118;
 			Match(IDENTIFIER);
-			State = 111;
+			State = 119;
 			Match(T__0);
-			}
-		}
-		catch (RecognitionException re) {
-			_localctx.exception = re;
-			ErrorHandler.ReportError(this, re);
-			ErrorHandler.Recover(this, re);
-		}
-		finally {
-			ExitRule();
-		}
-		return _localctx;
-	}
-
-	public partial class Top_levelContext : ParserRuleContext {
-		[System.Diagnostics.DebuggerNonUserCode] public Top_level_itemContext[] top_level_item() {
-			return GetRuleContexts<Top_level_itemContext>();
-		}
-		[System.Diagnostics.DebuggerNonUserCode] public Top_level_itemContext top_level_item(int i) {
-			return GetRuleContext<Top_level_itemContext>(i);
-		}
-		public Top_levelContext(ParserRuleContext parent, int invokingState)
-			: base(parent, invokingState)
-		{
-		}
-		public override int RuleIndex { get { return RULE_top_level; } }
-		[System.Diagnostics.DebuggerNonUserCode]
-		public override void EnterRule(IParseTreeListener listener) {
-			IRaceLangListener typedListener = listener as IRaceLangListener;
-			if (typedListener != null) typedListener.EnterTop_level(this);
-		}
-		[System.Diagnostics.DebuggerNonUserCode]
-		public override void ExitRule(IParseTreeListener listener) {
-			IRaceLangListener typedListener = listener as IRaceLangListener;
-			if (typedListener != null) typedListener.ExitTop_level(this);
-		}
-		[System.Diagnostics.DebuggerNonUserCode]
-		public override TResult Accept<TResult>(IParseTreeVisitor<TResult> visitor) {
-			IRaceLangVisitor<TResult> typedVisitor = visitor as IRaceLangVisitor<TResult>;
-			if (typedVisitor != null) return typedVisitor.VisitTop_level(this);
-			else return visitor.VisitChildren(this);
-		}
-	}
-
-	[RuleVersion(0)]
-	public Top_levelContext top_level() {
-		Top_levelContext _localctx = new Top_levelContext(Context, State);
-		EnterRule(_localctx, 8, RULE_top_level);
-		try {
-			int _alt;
-			EnterOuterAlt(_localctx, 1);
-			{
-			State = 114;
-			ErrorHandler.Sync(this);
-			_alt = 1;
-			do {
-				switch (_alt) {
-				case 1:
-					{
-					{
-					State = 113;
-					top_level_item();
-					}
-					}
-					break;
-				default:
-					throw new NoViableAltException(this);
-				}
-				State = 116;
-				ErrorHandler.Sync(this);
-				_alt = Interpreter.AdaptivePredict(TokenStream,3,Context);
-			} while ( _alt!=2 && _alt!=global::Antlr4.Runtime.Atn.ATN.INVALID_ALT_NUMBER );
 			}
 		}
 		catch (RecognitionException re) {
@@ -465,6 +400,9 @@ public partial class RaceLangParser : Parser {
 	public partial class Top_level_itemContext : ParserRuleContext {
 		[System.Diagnostics.DebuggerNonUserCode] public Struct_declContext struct_decl() {
 			return GetRuleContext<Struct_declContext>(0);
+		}
+		[System.Diagnostics.DebuggerNonUserCode] public Enum_declContext enum_decl() {
+			return GetRuleContext<Enum_declContext>(0);
 		}
 		[System.Diagnostics.DebuggerNonUserCode] public System_declContext system_decl() {
 			return GetRuleContext<System_declContext>(0);
@@ -483,6 +421,15 @@ public partial class RaceLangParser : Parser {
 		}
 		[System.Diagnostics.DebuggerNonUserCode] public Function_declContext function_decl() {
 			return GetRuleContext<Function_declContext>(0);
+		}
+		[System.Diagnostics.DebuggerNonUserCode] public Extern_fnContext extern_fn() {
+			return GetRuleContext<Extern_fnContext>(0);
+		}
+		[System.Diagnostics.DebuggerNonUserCode] public Shader_declContext shader_decl() {
+			return GetRuleContext<Shader_declContext>(0);
+		}
+		[System.Diagnostics.DebuggerNonUserCode] public Type_aliasContext type_alias() {
+			return GetRuleContext<Type_aliasContext>(0);
 		}
 		public Top_level_itemContext(ParserRuleContext parent, int invokingState)
 			: base(parent, invokingState)
@@ -510,58 +457,86 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public Top_level_itemContext top_level_item() {
 		Top_level_itemContext _localctx = new Top_level_itemContext(Context, State);
-		EnterRule(_localctx, 10, RULE_top_level_item);
+		EnterRule(_localctx, 8, RULE_top_level_item);
 		try {
-			State = 125;
+			State = 132;
 			ErrorHandler.Sync(this);
 			switch (TokenStream.LA(1)) {
 			case STRUCT:
 				EnterOuterAlt(_localctx, 1);
 				{
-				State = 118;
+				State = 121;
 				struct_decl();
 				}
 				break;
-			case T__11:
+			case ENUM:
 				EnterOuterAlt(_localctx, 2);
 				{
-				State = 119;
+				State = 122;
+				enum_decl();
+				}
+				break;
+			case T__14:
+				EnterOuterAlt(_localctx, 3);
+				{
+				State = 123;
 				system_decl();
 				}
 				break;
 			case CAR:
-				EnterOuterAlt(_localctx, 3);
+				EnterOuterAlt(_localctx, 4);
 				{
-				State = 120;
+				State = 124;
 				car_instance();
 				}
 				break;
 			case TRACK:
-				EnterOuterAlt(_localctx, 4);
+				EnterOuterAlt(_localctx, 5);
 				{
-				State = 121;
+				State = 125;
 				track_instance();
 				}
 				break;
 			case RACE:
-				EnterOuterAlt(_localctx, 5);
+				EnterOuterAlt(_localctx, 6);
 				{
-				State = 122;
+				State = 126;
 				race_instance();
 				}
 				break;
 			case ENGINE:
-				EnterOuterAlt(_localctx, 6);
+				EnterOuterAlt(_localctx, 7);
 				{
-				State = 123;
+				State = 127;
 				engine_instance();
 				}
 				break;
 			case FN:
-				EnterOuterAlt(_localctx, 7);
+				EnterOuterAlt(_localctx, 8);
 				{
-				State = 124;
+				State = 128;
 				function_decl();
+				}
+				break;
+			case EXTERN:
+				EnterOuterAlt(_localctx, 9);
+				{
+				State = 129;
+				extern_fn();
+				}
+				break;
+			case SHADER_AT:
+				EnterOuterAlt(_localctx, 10);
+				{
+				State = 130;
+				shader_decl();
+				}
+				break;
+			case TYPE:
+				EnterOuterAlt(_localctx, 11);
+				{
+				State = 131;
+				type_alias();
 				}
 				break;
 			default:
@@ -614,32 +589,32 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public Struct_declContext struct_decl() {
 		Struct_declContext _localctx = new Struct_declContext(Context, State);
-		EnterRule(_localctx, 12, RULE_struct_decl);
+		EnterRule(_localctx, 10, RULE_struct_decl);
 		int _la;
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 127;
+			State = 134;
 			Match(STRUCT);
-			State = 128;
+			State = 135;
 			Match(IDENTIFIER);
-			State = 129;
+			State = 136;
 			Match(T__1);
-			State = 133;
+			State = 140;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 2305860051643924480L) != 0)) {
+			while (((((_la - 39)) & ~0x3f) == 0 && ((1L << (_la - 39)) & 2147483679L) != 0)) {
 				{
 				{
-				State = 130;
+				State = 137;
 				field_decl();
 				}
 				}
-				State = 135;
+				State = 142;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
 			}
-			State = 136;
+			State = 143;
 			Match(T__2);
 			}
 		}
@@ -687,17 +662,216 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public Field_declContext field_decl() {
 		Field_declContext _localctx = new Field_declContext(Context, State);
-		EnterRule(_localctx, 14, RULE_field_decl);
+		EnterRule(_localctx, 12, RULE_field_decl);
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 138;
+			State = 145;
 			name_token();
-			State = 139;
+			State = 146;
 			Match(T__3);
-			State = 140;
+			State = 147;
 			type();
-			State = 141;
+			State = 148;
+			Match(T__0);
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			ErrorHandler.ReportError(this, re);
+			ErrorHandler.Recover(this, re);
+		}
+		finally {
+			ExitRule();
+		}
+		return _localctx;
+	}
+
+	public partial class Enum_declContext : ParserRuleContext {
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode ENUM() { return GetToken(RaceLangParser.ENUM, 0); }
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode IDENTIFIER() { return GetToken(RaceLangParser.IDENTIFIER, 0); }
+		[System.Diagnostics.DebuggerNonUserCode] public Enum_memberContext[] enum_member() {
+			return GetRuleContexts<Enum_memberContext>();
+		}
+		[System.Diagnostics.DebuggerNonUserCode] public Enum_memberContext enum_member(int i) {
+			return GetRuleContext<Enum_memberContext>(i);
+		}
+		public Enum_declContext(ParserRuleContext parent, int invokingState)
+			: base(parent, invokingState)
+		{
+		}
+		public override int RuleIndex { get { return RULE_enum_decl; } }
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override void EnterRule(IParseTreeListener listener) {
+			IRaceLangListener typedListener = listener as IRaceLangListener;
+			if (typedListener != null) typedListener.EnterEnum_decl(this);
+		}
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override void ExitRule(IParseTreeListener listener) {
+			IRaceLangListener typedListener = listener as IRaceLangListener;
+			if (typedListener != null) typedListener.ExitEnum_decl(this);
+		}
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override TResult Accept<TResult>(IParseTreeVisitor<TResult> visitor) {
+			IRaceLangVisitor<TResult> typedVisitor = visitor as IRaceLangVisitor<TResult>;
+			if (typedVisitor != null) return typedVisitor.VisitEnum_decl(this);
+			else return visitor.VisitChildren(this);
+		}
+	}
+
+	[RuleVersion(0)]
+	public Enum_declContext enum_decl() {
+		Enum_declContext _localctx = new Enum_declContext(Context, State);
+		EnterRule(_localctx, 14, RULE_enum_decl);
+		int _la;
+		try {
+			EnterOuterAlt(_localctx, 1);
+			{
+			State = 150;
+			Match(ENUM);
+			State = 151;
+			Match(IDENTIFIER);
+			State = 152;
+			Match(T__1);
+			State = 153;
+			enum_member();
+			State = 158;
+			ErrorHandler.Sync(this);
+			_la = TokenStream.LA(1);
+			while (_la==T__4) {
+				{
+				{
+				State = 154;
+				Match(T__4);
+				State = 155;
+				enum_member();
+				}
+				}
+				State = 160;
+				ErrorHandler.Sync(this);
+				_la = TokenStream.LA(1);
+			}
+			State = 161;
+			Match(T__2);
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			ErrorHandler.ReportError(this, re);
+			ErrorHandler.Recover(this, re);
+		}
+		finally {
+			ExitRule();
+		}
+		return _localctx;
+	}
+
+	public partial class Enum_memberContext : ParserRuleContext {
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode IDENTIFIER() { return GetToken(RaceLangParser.IDENTIFIER, 0); }
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode NUMBER() { return GetToken(RaceLangParser.NUMBER, 0); }
+		public Enum_memberContext(ParserRuleContext parent, int invokingState)
+			: base(parent, invokingState)
+		{
+		}
+		public override int RuleIndex { get { return RULE_enum_member; } }
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override void EnterRule(IParseTreeListener listener) {
+			IRaceLangListener typedListener = listener as IRaceLangListener;
+			if (typedListener != null) typedListener.EnterEnum_member(this);
+		}
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override void ExitRule(IParseTreeListener listener) {
+			IRaceLangListener typedListener = listener as IRaceLangListener;
+			if (typedListener != null) typedListener.ExitEnum_member(this);
+		}
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override TResult Accept<TResult>(IParseTreeVisitor<TResult> visitor) {
+			IRaceLangVisitor<TResult> typedVisitor = visitor as IRaceLangVisitor<TResult>;
+			if (typedVisitor != null) return typedVisitor.VisitEnum_member(this);
+			else return visitor.VisitChildren(this);
+		}
+	}
+
+	[RuleVersion(0)]
+	public Enum_memberContext enum_member() {
+		Enum_memberContext _localctx = new Enum_memberContext(Context, State);
+		EnterRule(_localctx, 16, RULE_enum_member);
+		int _la;
+		try {
+			EnterOuterAlt(_localctx, 1);
+			{
+			State = 163;
+			Match(IDENTIFIER);
+			State = 166;
+			ErrorHandler.Sync(this);
+			_la = TokenStream.LA(1);
+			if (_la==T__5) {
+				{
+				State = 164;
+				Match(T__5);
+				State = 165;
+				Match(NUMBER);
+				}
+			}
+
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			ErrorHandler.ReportError(this, re);
+			ErrorHandler.Recover(this, re);
+		}
+		finally {
+			ExitRule();
+		}
+		return _localctx;
+	}
+
+	public partial class Type_aliasContext : ParserRuleContext {
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode TYPE() { return GetToken(RaceLangParser.TYPE, 0); }
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode IDENTIFIER() { return GetToken(RaceLangParser.IDENTIFIER, 0); }
+		[System.Diagnostics.DebuggerNonUserCode] public TypeContext type() {
+			return GetRuleContext<TypeContext>(0);
+		}
+		public Type_aliasContext(ParserRuleContext parent, int invokingState)
+			: base(parent, invokingState)
+		{
+		}
+		public override int RuleIndex { get { return RULE_type_alias; } }
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override void EnterRule(IParseTreeListener listener) {
+			IRaceLangListener typedListener = listener as IRaceLangListener;
+			if (typedListener != null) typedListener.EnterType_alias(this);
+		}
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override void ExitRule(IParseTreeListener listener) {
+			IRaceLangListener typedListener = listener as IRaceLangListener;
+			if (typedListener != null) typedListener.ExitType_alias(this);
+		}
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override TResult Accept<TResult>(IParseTreeVisitor<TResult> visitor) {
+			IRaceLangVisitor<TResult> typedVisitor = visitor as IRaceLangVisitor<TResult>;
+			if (typedVisitor != null) return typedVisitor.VisitType_alias(this);
+			else return visitor.VisitChildren(this);
+		}
+	}
+
+	[RuleVersion(0)]
+	public Type_aliasContext type_alias() {
+		Type_aliasContext _localctx = new Type_aliasContext(Context, State);
+		EnterRule(_localctx, 18, RULE_type_alias);
+		try {
+			EnterOuterAlt(_localctx, 1);
+			{
+			State = 168;
+			Match(TYPE);
+			State = 169;
+			Match(IDENTIFIER);
+			State = 170;
+			Match(T__5);
+			State = 171;
+			type();
+			State = 172;
 			Match(T__0);
 			}
 		}
@@ -713,9 +887,15 @@ public partial class RaceLangParser : Parser {
 	}
 
 	public partial class TypeContext : ParserRuleContext {
-		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode BOOL() { return GetToken(RaceLangParser.BOOL, 0); }
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode BOOL_TYPE() { return GetToken(RaceLangParser.BOOL_TYPE, 0); }
 		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode STRING() { return GetToken(RaceLangParser.STRING, 0); }
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode VEC2() { return GetToken(RaceLangParser.VEC2, 0); }
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode VEC3() { return GetToken(RaceLangParser.VEC3, 0); }
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode VEC4() { return GetToken(RaceLangParser.VEC4, 0); }
 		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode IDENTIFIER() { return GetToken(RaceLangParser.IDENTIFIER, 0); }
+		[System.Diagnostics.DebuggerNonUserCode] public TypeContext type() {
+			return GetRuleContext<TypeContext>(0);
+		}
 		public TypeContext(ParserRuleContext parent, int invokingState)
 			: base(parent, invokingState)
 		{
@@ -742,20 +922,122 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public TypeContext type() {
 		TypeContext _localctx = new TypeContext(Context, State);
-		EnterRule(_localctx, 16, RULE_type);
-		int _la;
+		EnterRule(_localctx, 20, RULE_type);
 		try {
-			EnterOuterAlt(_localctx, 1);
-			{
-			State = 143;
-			_la = TokenStream.LA(1);
-			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 2738188573441265632L) != 0)) ) {
-			ErrorHandler.RecoverInline(this);
-			}
-			else {
-				ErrorHandler.ReportMatch(this);
-			    Consume();
-			}
+			State = 192;
+			ErrorHandler.Sync(this);
+			switch ( Interpreter.AdaptivePredict(TokenStream,7,Context) ) {
+			case 1:
+				EnterOuterAlt(_localctx, 1);
+				{
+				State = 174;
+				Match(T__6);
+				}
+				break;
+			case 2:
+				EnterOuterAlt(_localctx, 2);
+				{
+				State = 175;
+				Match(T__7);
+				}
+				break;
+			case 3:
+				EnterOuterAlt(_localctx, 3);
+				{
+				State = 176;
+				Match(T__8);
+				}
+				break;
+			case 4:
+				EnterOuterAlt(_localctx, 4);
+				{
+				State = 177;
+				Match(T__9);
+				}
+				break;
+			case 5:
+				EnterOuterAlt(_localctx, 5);
+				{
+				State = 178;
+				Match(BOOL_TYPE);
+				}
+				break;
+			case 6:
+				EnterOuterAlt(_localctx, 6);
+				{
+				State = 179;
+				Match(STRING);
+				}
+				break;
+			case 7:
+				EnterOuterAlt(_localctx, 7);
+				{
+				State = 180;
+				Match(VEC2);
+				}
+				break;
+			case 8:
+				EnterOuterAlt(_localctx, 8);
+				{
+				State = 181;
+				Match(VEC3);
+				}
+				break;
+			case 9:
+				EnterOuterAlt(_localctx, 9);
+				{
+				State = 182;
+				Match(VEC4);
+				}
+				break;
+			case 10:
+				EnterOuterAlt(_localctx, 10);
+				{
+				State = 183;
+				Match(T__10);
+				}
+				break;
+			case 11:
+				EnterOuterAlt(_localctx, 11);
+				{
+				State = 184;
+				Match(IDENTIFIER);
+				}
+				break;
+			case 12:
+				EnterOuterAlt(_localctx, 12);
+				{
+				State = 185;
+				Match(T__11);
+				}
+				break;
+			case 13:
+				EnterOuterAlt(_localctx, 13);
+				{
+				State = 186;
+				Match(T__12);
+				State = 187;
+				Match(T__11);
+				}
+				break;
+			case 14:
+				EnterOuterAlt(_localctx, 14);
+				{
+				State = 188;
+				Match(T__12);
+				State = 189;
+				Match(IDENTIFIER);
+				}
+				break;
+			case 15:
+				EnterOuterAlt(_localctx, 15);
+				{
+				State = 190;
+				Match(T__13);
+				State = 191;
+				type();
+				}
+				break;
 			}
 		}
 		catch (RecognitionException re) {
@@ -772,6 +1054,9 @@ public partial class RaceLangParser : Parser {
 	public partial class System_declContext : ParserRuleContext {
 		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode IDENTIFIER() { return GetToken(RaceLangParser.IDENTIFIER, 0); }
 		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode QUERY() { return GetToken(RaceLangParser.QUERY, 0); }
+		[System.Diagnostics.DebuggerNonUserCode] public Component_listContext component_list() {
+			return GetRuleContext<Component_listContext>(0);
+		}
 		[System.Diagnostics.DebuggerNonUserCode] public Param_listContext param_list() {
 			return GetRuleContext<Param_listContext>(0);
 		}
@@ -808,62 +1093,64 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public System_declContext system_decl() {
 		System_declContext _localctx = new System_declContext(Context, State);
-		EnterRule(_localctx, 18, RULE_system_decl);
+		EnterRule(_localctx, 22, RULE_system_decl);
 		int _la;
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 145;
-			Match(T__11);
-			State = 146;
+			State = 194;
+			Match(T__14);
+			State = 195;
 			Match(IDENTIFIER);
-			State = 147;
-			Match(T__12);
-			State = 149;
+			State = 196;
+			Match(T__15);
+			State = 198;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			if (_la==IDENTIFIER) {
 				{
-				State = 148;
+				State = 197;
 				param_list();
 				}
 			}
 
-			State = 151;
-			Match(T__13);
-			State = 152;
+			State = 200;
+			Match(T__16);
+			State = 201;
 			Match(QUERY);
-			State = 153;
+			State = 202;
 			Match(T__1);
-			State = 154;
+			State = 203;
+			component_list();
+			State = 204;
 			Match(T__2);
-			State = 156;
+			State = 206;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			if (_la==PARALLEL) {
 				{
-				State = 155;
+				State = 205;
 				Match(PARALLEL);
 				}
 			}
 
-			State = 158;
+			State = 208;
 			Match(T__1);
-			State = 162;
+			State = 212;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 3316249690755833856L) != 0)) {
+			while (((((_la - 16)) & ~0x3f) == 0 && ((1L << (_la - 16)) & 33900336041559041L) != 0)) {
 				{
 				{
-				State = 159;
+				State = 209;
 				statement();
 				}
 				}
-				State = 164;
+				State = 214;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
 			}
-			State = 165;
+			State = 215;
 			Match(T__2);
 			}
 		}
@@ -911,26 +1198,26 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public Param_listContext param_list() {
 		Param_listContext _localctx = new Param_listContext(Context, State);
-		EnterRule(_localctx, 20, RULE_param_list);
+		EnterRule(_localctx, 24, RULE_param_list);
 		int _la;
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 167;
+			State = 217;
 			param();
-			State = 172;
+			State = 222;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
-			while (_la==T__14) {
+			while (_la==T__4) {
 				{
 				{
-				State = 168;
-				Match(T__14);
-				State = 169;
+				State = 218;
+				Match(T__4);
+				State = 219;
 				param();
 				}
 				}
-				State = 174;
+				State = 224;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
 			}
@@ -978,15 +1265,15 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public ParamContext param() {
 		ParamContext _localctx = new ParamContext(Context, State);
-		EnterRule(_localctx, 22, RULE_param);
+		EnterRule(_localctx, 26, RULE_param);
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 175;
+			State = 225;
 			Match(IDENTIFIER);
-			State = 176;
+			State = 226;
 			Match(T__3);
-			State = 177;
+			State = 227;
 			type();
 			}
 		}
@@ -1032,26 +1319,26 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public Component_listContext component_list() {
 		Component_listContext _localctx = new Component_listContext(Context, State);
-		EnterRule(_localctx, 24, RULE_component_list);
+		EnterRule(_localctx, 28, RULE_component_list);
 		int _la;
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 179;
+			State = 229;
 			Match(IDENTIFIER);
-			State = 184;
+			State = 234;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
-			while (_la==T__14) {
+			while (_la==T__4) {
 				{
 				{
-				State = 180;
-				Match(T__14);
-				State = 181;
+				State = 230;
+				Match(T__4);
+				State = 231;
 				Match(IDENTIFIER);
 				}
 				}
-				State = 186;
+				State = 236;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
 			}
@@ -1103,32 +1390,32 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public Car_instanceContext car_instance() {
 		Car_instanceContext _localctx = new Car_instanceContext(Context, State);
-		EnterRule(_localctx, 26, RULE_car_instance);
+		EnterRule(_localctx, 30, RULE_car_instance);
 		int _la;
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 187;
+			State = 237;
 			Match(CAR);
-			State = 188;
+			State = 238;
 			Match(IDENTIFIER);
-			State = 189;
+			State = 239;
 			Match(T__1);
-			State = 193;
+			State = 243;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 2305860051643924480L) != 0)) {
+			while (((((_la - 39)) & ~0x3f) == 0 && ((1L << (_la - 39)) & 2147483679L) != 0)) {
 				{
 				{
-				State = 190;
+				State = 240;
 				field_value();
 				}
 				}
-				State = 195;
+				State = 245;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
 			}
-			State = 196;
+			State = 246;
 			Match(T__2);
 			}
 		}
@@ -1178,32 +1465,32 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public Engine_instanceContext engine_instance() {
 		Engine_instanceContext _localctx = new Engine_instanceContext(Context, State);
-		EnterRule(_localctx, 28, RULE_engine_instance);
+		EnterRule(_localctx, 32, RULE_engine_instance);
 		int _la;
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 198;
+			State = 248;
 			Match(ENGINE);
-			State = 199;
+			State = 249;
 			Match(IDENTIFIER);
-			State = 200;
+			State = 250;
 			Match(T__1);
-			State = 204;
+			State = 254;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 2305860051643924480L) != 0)) {
+			while (((((_la - 39)) & ~0x3f) == 0 && ((1L << (_la - 39)) & 2147483679L) != 0)) {
 				{
 				{
-				State = 201;
+				State = 251;
 				field_value();
 				}
 				}
-				State = 206;
+				State = 256;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
 			}
-			State = 207;
+			State = 257;
 			Match(T__2);
 			}
 		}
@@ -1253,32 +1540,32 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public Track_instanceContext track_instance() {
 		Track_instanceContext _localctx = new Track_instanceContext(Context, State);
-		EnterRule(_localctx, 30, RULE_track_instance);
+		EnterRule(_localctx, 34, RULE_track_instance);
 		int _la;
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 209;
+			State = 259;
 			Match(TRACK);
-			State = 210;
+			State = 260;
 			Match(IDENTIFIER);
-			State = 211;
+			State = 261;
 			Match(T__1);
-			State = 215;
+			State = 265;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 2305860051643924480L) != 0)) {
+			while (((((_la - 39)) & ~0x3f) == 0 && ((1L << (_la - 39)) & 2147483679L) != 0)) {
 				{
 				{
-				State = 212;
+				State = 262;
 				field_value();
 				}
 				}
-				State = 217;
+				State = 267;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
 			}
-			State = 218;
+			State = 268;
 			Match(T__2);
 			}
 		}
@@ -1328,32 +1615,32 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public Race_instanceContext race_instance() {
 		Race_instanceContext _localctx = new Race_instanceContext(Context, State);
-		EnterRule(_localctx, 32, RULE_race_instance);
+		EnterRule(_localctx, 36, RULE_race_instance);
 		int _la;
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 220;
+			State = 270;
 			Match(RACE);
-			State = 221;
+			State = 271;
 			Match(IDENTIFIER);
-			State = 222;
+			State = 272;
 			Match(T__1);
-			State = 226;
+			State = 276;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 2305860051643924480L) != 0)) {
+			while (((((_la - 39)) & ~0x3f) == 0 && ((1L << (_la - 39)) & 2147483679L) != 0)) {
 				{
 				{
-				State = 223;
+				State = 273;
 				field_value();
 				}
 				}
-				State = 228;
+				State = 278;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
 			}
-			State = 229;
+			State = 279;
 			Match(T__2);
 			}
 		}
@@ -1401,18 +1688,104 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public Field_valueContext field_value() {
 		Field_valueContext _localctx = new Field_valueContext(Context, State);
-		EnterRule(_localctx, 34, RULE_field_value);
+		EnterRule(_localctx, 38, RULE_field_value);
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 231;
+			State = 281;
 			name_token();
-			State = 232;
+			State = 282;
 			Match(T__3);
-			State = 233;
+			State = 283;
 			primary_expr();
-			State = 234;
+			State = 284;
 			Match(T__0);
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			ErrorHandler.ReportError(this, re);
+			ErrorHandler.Recover(this, re);
+		}
+		finally {
+			ExitRule();
+		}
+		return _localctx;
+	}
+
+	public partial class Extern_fnContext : ParserRuleContext {
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode EXTERN() { return GetToken(RaceLangParser.EXTERN, 0); }
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode FN() { return GetToken(RaceLangParser.FN, 0); }
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode IDENTIFIER() { return GetToken(RaceLangParser.IDENTIFIER, 0); }
+		[System.Diagnostics.DebuggerNonUserCode] public Param_listContext param_list() {
+			return GetRuleContext<Param_listContext>(0);
+		}
+		[System.Diagnostics.DebuggerNonUserCode] public TypeContext type() {
+			return GetRuleContext<TypeContext>(0);
+		}
+		public Extern_fnContext(ParserRuleContext parent, int invokingState)
+			: base(parent, invokingState)
+		{
+		}
+		public override int RuleIndex { get { return RULE_extern_fn; } }
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override void EnterRule(IParseTreeListener listener) {
+			IRaceLangListener typedListener = listener as IRaceLangListener;
+			if (typedListener != null) typedListener.EnterExtern_fn(this);
+		}
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override void ExitRule(IParseTreeListener listener) {
+			IRaceLangListener typedListener = listener as IRaceLangListener;
+			if (typedListener != null) typedListener.ExitExtern_fn(this);
+		}
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override TResult Accept<TResult>(IParseTreeVisitor<TResult> visitor) {
+			IRaceLangVisitor<TResult> typedVisitor = visitor as IRaceLangVisitor<TResult>;
+			if (typedVisitor != null) return typedVisitor.VisitExtern_fn(this);
+			else return visitor.VisitChildren(this);
+		}
+	}
+
+	[RuleVersion(0)]
+	public Extern_fnContext extern_fn() {
+		Extern_fnContext _localctx = new Extern_fnContext(Context, State);
+		EnterRule(_localctx, 40, RULE_extern_fn);
+		int _la;
+		try {
+			EnterOuterAlt(_localctx, 1);
+			{
+			State = 286;
+			Match(EXTERN);
+			State = 287;
+			Match(FN);
+			State = 288;
+			Match(IDENTIFIER);
+			State = 289;
+			Match(T__15);
+			State = 291;
+			ErrorHandler.Sync(this);
+			_la = TokenStream.LA(1);
+			if (_la==IDENTIFIER) {
+				{
+				State = 290;
+				param_list();
+				}
+			}
+
+			State = 293;
+			Match(T__16);
+			State = 296;
+			ErrorHandler.Sync(this);
+			_la = TokenStream.LA(1);
+			if (_la==T__17) {
+				{
+				State = 294;
+				Match(T__17);
+				State = 295;
+				type();
+				}
+			}
+
 			}
 		}
 		catch (RecognitionException re) {
@@ -1464,42 +1837,42 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public Function_declContext function_decl() {
 		Function_declContext _localctx = new Function_declContext(Context, State);
-		EnterRule(_localctx, 36, RULE_function_decl);
+		EnterRule(_localctx, 42, RULE_function_decl);
 		int _la;
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 236;
+			State = 298;
 			Match(FN);
-			State = 237;
+			State = 299;
 			Match(IDENTIFIER);
-			State = 238;
-			Match(T__12);
-			State = 240;
+			State = 300;
+			Match(T__15);
+			State = 302;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			if (_la==IDENTIFIER) {
 				{
-				State = 239;
+				State = 301;
 				param_list();
 				}
 			}
 
-			State = 242;
-			Match(T__13);
-			State = 245;
+			State = 304;
+			Match(T__16);
+			State = 307;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
-			if (_la==T__15) {
+			if (_la==T__17) {
 				{
-				State = 243;
-				Match(T__15);
-				State = 244;
+				State = 305;
+				Match(T__17);
+				State = 306;
 				type();
 				}
 			}
 
-			State = 247;
+			State = 309;
 			block();
 			}
 		}
@@ -1547,28 +1920,28 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public BlockContext block() {
 		BlockContext _localctx = new BlockContext(Context, State);
-		EnterRule(_localctx, 38, RULE_block);
+		EnterRule(_localctx, 44, RULE_block);
 		int _la;
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 249;
+			State = 311;
 			Match(T__1);
-			State = 253;
+			State = 315;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 3316249690755833856L) != 0)) {
+			while (((((_la - 16)) & ~0x3f) == 0 && ((1L << (_la - 16)) & 33900336041559041L) != 0)) {
 				{
 				{
-				State = 250;
+				State = 312;
 				statement();
 				}
 				}
-				State = 255;
+				State = 317;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
 			}
-			State = 256;
+			State = 318;
 			Match(T__2);
 			}
 		}
@@ -1628,50 +2001,50 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public StatementContext statement() {
 		StatementContext _localctx = new StatementContext(Context, State);
-		EnterRule(_localctx, 40, RULE_statement);
+		EnterRule(_localctx, 46, RULE_statement);
 		try {
-			State = 264;
+			State = 326;
 			ErrorHandler.Sync(this);
-			switch ( Interpreter.AdaptivePredict(TokenStream,18,Context) ) {
+			switch ( Interpreter.AdaptivePredict(TokenStream,22,Context) ) {
 			case 1:
 				EnterOuterAlt(_localctx, 1);
 				{
-				State = 258;
+				State = 320;
 				var_decl_stmt();
 				}
 				break;
 			case 2:
 				EnterOuterAlt(_localctx, 2);
 				{
-				State = 259;
+				State = 321;
 				assignment();
 				}
 				break;
 			case 3:
 				EnterOuterAlt(_localctx, 3);
 				{
-				State = 260;
+				State = 322;
 				if_stmt();
 				}
 				break;
 			case 4:
 				EnterOuterAlt(_localctx, 4);
 				{
-				State = 261;
+				State = 323;
 				for_stmt();
 				}
 				break;
 			case 5:
 				EnterOuterAlt(_localctx, 5);
 				{
-				State = 262;
+				State = 324;
 				expression_stmt();
 				}
 				break;
 			case 6:
 				EnterOuterAlt(_localctx, 6);
 				{
-				State = 263;
+				State = 325;
 				return_stmt();
 				}
 				break;
@@ -1724,42 +2097,42 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public Var_decl_stmtContext var_decl_stmt() {
 		Var_decl_stmtContext _localctx = new Var_decl_stmtContext(Context, State);
-		EnterRule(_localctx, 42, RULE_var_decl_stmt);
+		EnterRule(_localctx, 48, RULE_var_decl_stmt);
 		int _la;
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 266;
+			State = 328;
 			Match(LET);
-			State = 268;
+			State = 330;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			if (_la==MUT) {
 				{
-				State = 267;
+				State = 329;
 				Match(MUT);
 				}
 			}
 
-			State = 270;
+			State = 332;
 			Match(IDENTIFIER);
-			State = 271;
+			State = 333;
 			Match(T__3);
-			State = 272;
+			State = 334;
 			type();
-			State = 275;
+			State = 337;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
-			if (_la==T__16) {
+			if (_la==T__5) {
 				{
-				State = 273;
-				Match(T__16);
-				State = 274;
+				State = 335;
+				Match(T__5);
+				State = 336;
 				primary_expr();
 				}
 			}
 
-			State = 277;
+			State = 339;
 			Match(T__0);
 			}
 		}
@@ -1807,26 +2180,26 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public LvalueContext lvalue() {
 		LvalueContext _localctx = new LvalueContext(Context, State);
-		EnterRule(_localctx, 44, RULE_lvalue);
+		EnterRule(_localctx, 50, RULE_lvalue);
 		int _la;
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 279;
+			State = 341;
 			name_token();
-			State = 284;
+			State = 346;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
-			while (_la==T__17) {
+			while (_la==T__18) {
 				{
 				{
-				State = 280;
-				Match(T__17);
-				State = 281;
+				State = 342;
+				Match(T__18);
+				State = 343;
 				name_token();
 				}
 				}
-				State = 286;
+				State = 348;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
 			}
@@ -1876,25 +2249,25 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public AssignmentContext assignment() {
 		AssignmentContext _localctx = new AssignmentContext(Context, State);
-		EnterRule(_localctx, 46, RULE_assignment);
+		EnterRule(_localctx, 52, RULE_assignment);
 		int _la;
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 287;
+			State = 349;
 			lvalue();
-			State = 288;
+			State = 350;
 			_la = TokenStream.LA(1);
-			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 7995392L) != 0)) ) {
+			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 15728704L) != 0)) ) {
 			ErrorHandler.RecoverInline(this);
 			}
 			else {
 				ErrorHandler.ReportMatch(this);
 			    Consume();
 			}
-			State = 289;
+			State = 351;
 			expression();
-			State = 290;
+			State = 352;
 			Match(T__0);
 			}
 		}
@@ -1947,29 +2320,29 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public If_stmtContext if_stmt() {
 		If_stmtContext _localctx = new If_stmtContext(Context, State);
-		EnterRule(_localctx, 48, RULE_if_stmt);
+		EnterRule(_localctx, 54, RULE_if_stmt);
 		int _la;
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 292;
+			State = 354;
 			Match(IF);
-			State = 293;
-			Match(T__12);
-			State = 294;
+			State = 355;
+			Match(T__15);
+			State = 356;
 			expression();
-			State = 295;
-			Match(T__13);
-			State = 296;
+			State = 357;
+			Match(T__16);
+			State = 358;
 			block();
-			State = 299;
+			State = 361;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			if (_la==ELSE) {
 				{
-				State = 297;
+				State = 359;
 				Match(ELSE);
-				State = 298;
+				State = 360;
 				block();
 				}
 			}
@@ -2023,19 +2396,19 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public For_stmtContext for_stmt() {
 		For_stmtContext _localctx = new For_stmtContext(Context, State);
-		EnterRule(_localctx, 50, RULE_for_stmt);
+		EnterRule(_localctx, 56, RULE_for_stmt);
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 301;
+			State = 363;
 			Match(FOR);
-			State = 302;
+			State = 364;
 			Match(IDENTIFIER);
-			State = 303;
+			State = 365;
 			Match(IN);
-			State = 304;
+			State = 366;
 			expression();
-			State = 305;
+			State = 367;
 			block();
 			}
 		}
@@ -2080,13 +2453,13 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public Expression_stmtContext expression_stmt() {
 		Expression_stmtContext _localctx = new Expression_stmtContext(Context, State);
-		EnterRule(_localctx, 52, RULE_expression_stmt);
+		EnterRule(_localctx, 58, RULE_expression_stmt);
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 307;
+			State = 369;
 			expression();
-			State = 308;
+			State = 370;
 			Match(T__0);
 			}
 		}
@@ -2132,24 +2505,24 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public Return_stmtContext return_stmt() {
 		Return_stmtContext _localctx = new Return_stmtContext(Context, State);
-		EnterRule(_localctx, 54, RULE_return_stmt);
+		EnterRule(_localctx, 60, RULE_return_stmt);
 		int _la;
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 310;
+			State = 372;
 			Match(RETURN);
-			State = 312;
+			State = 374;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
-			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 3314649351581605888L) != 0)) {
+			if (((((_la - 16)) & ~0x3f) == 0 && ((1L << (_la - 16)) & 33900142507983873L) != 0)) {
 				{
-				State = 311;
+				State = 373;
 				expression();
 				}
 			}
 
-			State = 314;
+			State = 376;
 			Match(T__0);
 			}
 		}
@@ -2200,29 +2573,29 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public ExpressionContext expression() {
 		ExpressionContext _localctx = new ExpressionContext(Context, State);
-		EnterRule(_localctx, 56, RULE_expression);
+		EnterRule(_localctx, 62, RULE_expression);
 		try {
-			State = 319;
+			State = 381;
 			ErrorHandler.Sync(this);
-			switch ( Interpreter.AdaptivePredict(TokenStream,24,Context) ) {
+			switch ( Interpreter.AdaptivePredict(TokenStream,28,Context) ) {
 			case 1:
 				EnterOuterAlt(_localctx, 1);
 				{
-				State = 316;
+				State = 378;
 				expr1(0);
 				}
 				break;
 			case 2:
 				EnterOuterAlt(_localctx, 2);
 				{
-				State = 317;
+				State = 379;
 				postfix_expr();
 				}
 				break;
 			case 3:
 				EnterOuterAlt(_localctx, 3);
 				{
-				State = 318;
+				State = 380;
 				primary_expr();
 				}
 				break;
@@ -2310,8 +2683,8 @@ public partial class RaceLangParser : Parser {
 		int _parentState = State;
 		Expr1Context _localctx = new Expr1Context(Context, _parentState);
 		Expr1Context _prevctx = _localctx;
-		int _startState = 58;
-		EnterRecursionRule(_localctx, 58, RULE_expr1, _p);
+		int _startState = 64;
+		EnterRecursionRule(_localctx, 64, RULE_expr1, _p);
 		int _la;
 		try {
 			int _alt;
@@ -2322,13 +2695,13 @@ public partial class RaceLangParser : Parser {
 			Context = _localctx;
 			_prevctx = _localctx;
 
-			State = 322;
+			State = 384;
 			expr2(0);
 			}
 			Context.Stop = TokenStream.LT(-1);
-			State = 329;
+			State = 391;
 			ErrorHandler.Sync(this);
-			_alt = Interpreter.AdaptivePredict(TokenStream,25,Context);
+			_alt = Interpreter.AdaptivePredict(TokenStream,29,Context);
 			while ( _alt!=2 && _alt!=global::Antlr4.Runtime.Atn.ATN.INVALID_ALT_NUMBER ) {
 				if ( _alt==1 ) {
 					if ( ParseListeners!=null )
@@ -2338,26 +2711,26 @@ public partial class RaceLangParser : Parser {
 					{
 					_localctx = new MulDivExprContext(new Expr1Context(_parentctx, _parentState));
 					PushNewRecursionContext(_localctx, _startState, RULE_expr1);
-					State = 324;
+					State = 386;
 					if (!(Precpred(Context, 2))) throw new FailedPredicateException(this, "Precpred(Context, 2)");
-					State = 325;
+					State = 387;
 					((MulDivExprContext)_localctx).op = TokenStream.LT(1);
 					_la = TokenStream.LA(1);
-					if ( !(_la==T__22 || _la==T__23) ) {
+					if ( !(_la==T__12 || _la==T__23) ) {
 						((MulDivExprContext)_localctx).op = ErrorHandler.RecoverInline(this);
 					}
 					else {
 						ErrorHandler.ReportMatch(this);
 					    Consume();
 					}
-					State = 326;
+					State = 388;
 					expr2(0);
 					}
 					} 
 				}
-				State = 331;
+				State = 393;
 				ErrorHandler.Sync(this);
-				_alt = Interpreter.AdaptivePredict(TokenStream,25,Context);
+				_alt = Interpreter.AdaptivePredict(TokenStream,29,Context);
 			}
 			}
 		}
@@ -2443,8 +2816,8 @@ public partial class RaceLangParser : Parser {
 		int _parentState = State;
 		Expr2Context _localctx = new Expr2Context(Context, _parentState);
 		Expr2Context _prevctx = _localctx;
-		int _startState = 60;
-		EnterRecursionRule(_localctx, 60, RULE_expr2, _p);
+		int _startState = 66;
+		EnterRecursionRule(_localctx, 66, RULE_expr2, _p);
 		int _la;
 		try {
 			int _alt;
@@ -2455,13 +2828,13 @@ public partial class RaceLangParser : Parser {
 			Context = _localctx;
 			_prevctx = _localctx;
 
-			State = 333;
+			State = 395;
 			expr3(0);
 			}
 			Context.Stop = TokenStream.LT(-1);
-			State = 340;
+			State = 402;
 			ErrorHandler.Sync(this);
-			_alt = Interpreter.AdaptivePredict(TokenStream,26,Context);
+			_alt = Interpreter.AdaptivePredict(TokenStream,30,Context);
 			while ( _alt!=2 && _alt!=global::Antlr4.Runtime.Atn.ATN.INVALID_ALT_NUMBER ) {
 				if ( _alt==1 ) {
 					if ( ParseListeners!=null )
@@ -2471,9 +2844,9 @@ public partial class RaceLangParser : Parser {
 					{
 					_localctx = new AddSubExprContext(new Expr2Context(_parentctx, _parentState));
 					PushNewRecursionContext(_localctx, _startState, RULE_expr2);
-					State = 335;
+					State = 397;
 					if (!(Precpred(Context, 2))) throw new FailedPredicateException(this, "Precpred(Context, 2)");
-					State = 336;
+					State = 398;
 					((AddSubExprContext)_localctx).op = TokenStream.LT(1);
 					_la = TokenStream.LA(1);
 					if ( !(_la==T__24 || _la==T__25) ) {
@@ -2483,14 +2856,14 @@ public partial class RaceLangParser : Parser {
 						ErrorHandler.ReportMatch(this);
 					    Consume();
 					}
-					State = 337;
+					State = 399;
 					expr3(0);
 					}
 					} 
 				}
-				State = 342;
+				State = 404;
 				ErrorHandler.Sync(this);
-				_alt = Interpreter.AdaptivePredict(TokenStream,26,Context);
+				_alt = Interpreter.AdaptivePredict(TokenStream,30,Context);
 			}
 			}
 		}
@@ -2576,8 +2949,8 @@ public partial class RaceLangParser : Parser {
 		int _parentState = State;
 		Expr3Context _localctx = new Expr3Context(Context, _parentState);
 		Expr3Context _prevctx = _localctx;
-		int _startState = 62;
-		EnterRecursionRule(_localctx, 62, RULE_expr3, _p);
+		int _startState = 68;
+		EnterRecursionRule(_localctx, 68, RULE_expr3, _p);
 		int _la;
 		try {
 			int _alt;
@@ -2588,13 +2961,13 @@ public partial class RaceLangParser : Parser {
 			Context = _localctx;
 			_prevctx = _localctx;
 
-			State = 344;
+			State = 406;
 			expr4();
 			}
 			Context.Stop = TokenStream.LT(-1);
-			State = 351;
+			State = 413;
 			ErrorHandler.Sync(this);
-			_alt = Interpreter.AdaptivePredict(TokenStream,27,Context);
+			_alt = Interpreter.AdaptivePredict(TokenStream,31,Context);
 			while ( _alt!=2 && _alt!=global::Antlr4.Runtime.Atn.ATN.INVALID_ALT_NUMBER ) {
 				if ( _alt==1 ) {
 					if ( ParseListeners!=null )
@@ -2604,9 +2977,9 @@ public partial class RaceLangParser : Parser {
 					{
 					_localctx = new CompareExprContext(new Expr3Context(_parentctx, _parentState));
 					PushNewRecursionContext(_localctx, _startState, RULE_expr3);
-					State = 346;
+					State = 408;
 					if (!(Precpred(Context, 2))) throw new FailedPredicateException(this, "Precpred(Context, 2)");
-					State = 347;
+					State = 409;
 					((CompareExprContext)_localctx).op = TokenStream.LT(1);
 					_la = TokenStream.LA(1);
 					if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 8455716864L) != 0)) ) {
@@ -2616,14 +2989,14 @@ public partial class RaceLangParser : Parser {
 						ErrorHandler.ReportMatch(this);
 					    Consume();
 					}
-					State = 348;
+					State = 410;
 					expr4();
 					}
 					} 
 				}
-				State = 353;
+				State = 415;
 				ErrorHandler.Sync(this);
-				_alt = Interpreter.AdaptivePredict(TokenStream,27,Context);
+				_alt = Interpreter.AdaptivePredict(TokenStream,31,Context);
 			}
 			}
 		}
@@ -2698,18 +3071,18 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public Expr4Context expr4() {
 		Expr4Context _localctx = new Expr4Context(Context, State);
-		EnterRule(_localctx, 64, RULE_expr4);
+		EnterRule(_localctx, 70, RULE_expr4);
 		try {
-			State = 358;
+			State = 420;
 			ErrorHandler.Sync(this);
 			switch (TokenStream.LA(1)) {
 			case T__25:
 				_localctx = new UnaryMinusExprContext(_localctx);
 				EnterOuterAlt(_localctx, 1);
 				{
-				State = 354;
+				State = 416;
 				Match(T__25);
-				State = 355;
+				State = 417;
 				expr4();
 				}
 				break;
@@ -2717,9 +3090,9 @@ public partial class RaceLangParser : Parser {
 				_localctx = new UnaryNotExprContext(_localctx);
 				EnterOuterAlt(_localctx, 2);
 				{
-				State = 356;
+				State = 418;
 				Match(T__32);
-				State = 357;
+				State = 419;
 				expr4();
 				}
 				break;
@@ -2772,24 +3145,24 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public Postfix_exprContext postfix_expr() {
 		Postfix_exprContext _localctx = new Postfix_exprContext(Context, State);
-		EnterRule(_localctx, 66, RULE_postfix_expr);
+		EnterRule(_localctx, 72, RULE_postfix_expr);
 		int _la;
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 360;
+			State = 422;
 			Match(IDENTIFIER);
-			State = 364;
+			State = 426;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
-			while (_la==T__12 || _la==T__17) {
+			while (_la==T__15 || _la==T__18) {
 				{
 				{
-				State = 361;
+				State = 423;
 				postfix_op();
 				}
 				}
-				State = 366;
+				State = 428;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
 			}
@@ -2837,38 +3210,38 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public Postfix_opContext postfix_op() {
 		Postfix_opContext _localctx = new Postfix_opContext(Context, State);
-		EnterRule(_localctx, 68, RULE_postfix_op);
+		EnterRule(_localctx, 74, RULE_postfix_op);
 		int _la;
 		try {
-			State = 374;
+			State = 436;
 			ErrorHandler.Sync(this);
 			switch (TokenStream.LA(1)) {
-			case T__17:
+			case T__18:
 				EnterOuterAlt(_localctx, 1);
 				{
-				State = 367;
-				Match(T__17);
-				State = 368;
+				State = 429;
+				Match(T__18);
+				State = 430;
 				Match(IDENTIFIER);
 				}
 				break;
-			case T__12:
+			case T__15:
 				EnterOuterAlt(_localctx, 2);
 				{
-				State = 369;
-				Match(T__12);
-				State = 371;
+				State = 431;
+				Match(T__15);
+				State = 433;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
-				if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 3314649351581605888L) != 0)) {
+				if (((((_la - 16)) & ~0x3f) == 0 && ((1L << (_la - 16)) & 33900142507983873L) != 0)) {
 					{
-					State = 370;
+					State = 432;
 					arg_list();
 					}
 				}
 
-				State = 373;
-				Match(T__13);
+				State = 435;
+				Match(T__16);
 				}
 				break;
 			default:
@@ -2919,26 +3292,26 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public Arg_listContext arg_list() {
 		Arg_listContext _localctx = new Arg_listContext(Context, State);
-		EnterRule(_localctx, 70, RULE_arg_list);
+		EnterRule(_localctx, 76, RULE_arg_list);
 		int _la;
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 376;
+			State = 438;
 			expression();
-			State = 381;
+			State = 443;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
-			while (_la==T__14) {
+			while (_la==T__4) {
 				{
 				{
-				State = 377;
-				Match(T__14);
-				State = 378;
+				State = 439;
+				Match(T__4);
+				State = 440;
 				expression();
 				}
 				}
-				State = 383;
+				State = 445;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
 			}
@@ -3053,6 +3426,28 @@ public partial class RaceLangParser : Parser {
 			else return visitor.VisitChildren(this);
 		}
 	}
+	public partial class TypeCtorContext : Primary_exprContext {
+		[System.Diagnostics.DebuggerNonUserCode] public Type_constructorContext type_constructor() {
+			return GetRuleContext<Type_constructorContext>(0);
+		}
+		public TypeCtorContext(Primary_exprContext context) { CopyFrom(context); }
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override void EnterRule(IParseTreeListener listener) {
+			IRaceLangListener typedListener = listener as IRaceLangListener;
+			if (typedListener != null) typedListener.EnterTypeCtor(this);
+		}
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override void ExitRule(IParseTreeListener listener) {
+			IRaceLangListener typedListener = listener as IRaceLangListener;
+			if (typedListener != null) typedListener.ExitTypeCtor(this);
+		}
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override TResult Accept<TResult>(IParseTreeVisitor<TResult> visitor) {
+			IRaceLangVisitor<TResult> typedVisitor = visitor as IRaceLangVisitor<TResult>;
+			if (typedVisitor != null) return typedVisitor.VisitTypeCtor(this);
+			else return visitor.VisitChildren(this);
+		}
+	}
 	public partial class ParenExprContext : Primary_exprContext {
 		[System.Diagnostics.DebuggerNonUserCode] public ExpressionContext expression() {
 			return GetRuleContext<ExpressionContext>(0);
@@ -3079,16 +3474,16 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public Primary_exprContext primary_expr() {
 		Primary_exprContext _localctx = new Primary_exprContext(Context, State);
-		EnterRule(_localctx, 72, RULE_primary_expr);
+		EnterRule(_localctx, 78, RULE_primary_expr);
 		try {
-			State = 392;
+			State = 455;
 			ErrorHandler.Sync(this);
-			switch ( Interpreter.AdaptivePredict(TokenStream,33,Context) ) {
+			switch ( Interpreter.AdaptivePredict(TokenStream,37,Context) ) {
 			case 1:
 				_localctx = new LiteralExprContext(_localctx);
 				EnterOuterAlt(_localctx, 1);
 				{
-				State = 384;
+				State = 446;
 				literal();
 				}
 				break;
@@ -3096,38 +3491,120 @@ public partial class RaceLangParser : Parser {
 				_localctx = new IdExprContext(_localctx);
 				EnterOuterAlt(_localctx, 2);
 				{
-				State = 385;
+				State = 447;
 				Match(IDENTIFIER);
 				}
 				break;
 			case 3:
-				_localctx = new ArrayExprContext(_localctx);
+				_localctx = new TypeCtorContext(_localctx);
 				EnterOuterAlt(_localctx, 3);
 				{
-				State = 386;
-				array_expr();
+				State = 448;
+				type_constructor();
 				}
 				break;
 			case 4:
-				_localctx = new StructInitContext(_localctx);
+				_localctx = new ArrayExprContext(_localctx);
 				EnterOuterAlt(_localctx, 4);
 				{
-				State = 387;
-				struct_init();
+				State = 449;
+				array_expr();
 				}
 				break;
 			case 5:
-				_localctx = new ParenExprContext(_localctx);
+				_localctx = new StructInitContext(_localctx);
 				EnterOuterAlt(_localctx, 5);
 				{
-				State = 388;
-				Match(T__12);
-				State = 389;
-				expression();
-				State = 390;
-				Match(T__13);
+				State = 450;
+				struct_init();
 				}
 				break;
+			case 6:
+				_localctx = new ParenExprContext(_localctx);
+				EnterOuterAlt(_localctx, 6);
+				{
+				State = 451;
+				Match(T__15);
+				State = 452;
+				expression();
+				State = 453;
+				Match(T__16);
+				}
+				break;
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			ErrorHandler.ReportError(this, re);
+			ErrorHandler.Recover(this, re);
+		}
+		finally {
+			ExitRule();
+		}
+		return _localctx;
+	}
+
+	public partial class Type_constructorContext : ParserRuleContext {
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode VEC2() { return GetToken(RaceLangParser.VEC2, 0); }
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode VEC3() { return GetToken(RaceLangParser.VEC3, 0); }
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode VEC4() { return GetToken(RaceLangParser.VEC4, 0); }
+		[System.Diagnostics.DebuggerNonUserCode] public Arg_listContext arg_list() {
+			return GetRuleContext<Arg_listContext>(0);
+		}
+		public Type_constructorContext(ParserRuleContext parent, int invokingState)
+			: base(parent, invokingState)
+		{
+		}
+		public override int RuleIndex { get { return RULE_type_constructor; } }
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override void EnterRule(IParseTreeListener listener) {
+			IRaceLangListener typedListener = listener as IRaceLangListener;
+			if (typedListener != null) typedListener.EnterType_constructor(this);
+		}
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override void ExitRule(IParseTreeListener listener) {
+			IRaceLangListener typedListener = listener as IRaceLangListener;
+			if (typedListener != null) typedListener.ExitType_constructor(this);
+		}
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override TResult Accept<TResult>(IParseTreeVisitor<TResult> visitor) {
+			IRaceLangVisitor<TResult> typedVisitor = visitor as IRaceLangVisitor<TResult>;
+			if (typedVisitor != null) return typedVisitor.VisitType_constructor(this);
+			else return visitor.VisitChildren(this);
+		}
+	}
+
+	[RuleVersion(0)]
+	public Type_constructorContext type_constructor() {
+		Type_constructorContext _localctx = new Type_constructorContext(Context, State);
+		EnterRule(_localctx, 80, RULE_type_constructor);
+		int _la;
+		try {
+			EnterOuterAlt(_localctx, 1);
+			{
+			State = 457;
+			_la = TokenStream.LA(1);
+			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 8070450532247928832L) != 0)) ) {
+			ErrorHandler.RecoverInline(this);
+			}
+			else {
+				ErrorHandler.ReportMatch(this);
+			    Consume();
+			}
+			State = 458;
+			Match(T__15);
+			State = 460;
+			ErrorHandler.Sync(this);
+			_la = TokenStream.LA(1);
+			if (((((_la - 16)) & ~0x3f) == 0 && ((1L << (_la - 16)) & 33900142507983873L) != 0)) {
+				{
+				State = 459;
+				arg_list();
+				}
+			}
+
+			State = 462;
+			Match(T__16);
 			}
 		}
 		catch (RecognitionException re) {
@@ -3144,7 +3621,7 @@ public partial class RaceLangParser : Parser {
 	public partial class LiteralContext : ParserRuleContext {
 		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode NUMBER() { return GetToken(RaceLangParser.NUMBER, 0); }
 		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode STRING() { return GetToken(RaceLangParser.STRING, 0); }
-		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode BOOL() { return GetToken(RaceLangParser.BOOL, 0); }
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode BOOL_LITERAL() { return GetToken(RaceLangParser.BOOL_LITERAL, 0); }
 		public LiteralContext(ParserRuleContext parent, int invokingState)
 			: base(parent, invokingState)
 		{
@@ -3171,14 +3648,14 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public LiteralContext literal() {
 		LiteralContext _localctx = new LiteralContext(Context, State);
-		EnterRule(_localctx, 74, RULE_literal);
+		EnterRule(_localctx, 82, RULE_literal);
 		int _la;
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 394;
+			State = 464;
 			_la = TokenStream.LA(1);
-			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 1008806316530991104L) != 0)) ) {
+			if ( !(((((_la - 67)) & ~0x3f) == 0 && ((1L << (_la - 67)) & 7L) != 0)) ) {
 			ErrorHandler.RecoverInline(this);
 			}
 			else {
@@ -3231,40 +3708,40 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public Array_exprContext array_expr() {
 		Array_exprContext _localctx = new Array_exprContext(Context, State);
-		EnterRule(_localctx, 76, RULE_array_expr);
+		EnterRule(_localctx, 84, RULE_array_expr);
 		int _la;
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 396;
+			State = 466;
 			Match(T__33);
-			State = 405;
+			State = 475;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
-			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 3314649351581605888L) != 0)) {
+			if (((((_la - 16)) & ~0x3f) == 0 && ((1L << (_la - 16)) & 33900142507983873L) != 0)) {
 				{
-				State = 397;
+				State = 467;
 				expression();
-				State = 402;
+				State = 472;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
-				while (_la==T__14) {
+				while (_la==T__4) {
 					{
 					{
-					State = 398;
-					Match(T__14);
-					State = 399;
+					State = 468;
+					Match(T__4);
+					State = 469;
 					expression();
 					}
 					}
-					State = 404;
+					State = 474;
 					ErrorHandler.Sync(this);
 					_la = TokenStream.LA(1);
 				}
 				}
 			}
 
-			State = 407;
+			State = 477;
 			Match(T__34);
 			}
 		}
@@ -3313,42 +3790,42 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public Struct_initContext struct_init() {
 		Struct_initContext _localctx = new Struct_initContext(Context, State);
-		EnterRule(_localctx, 78, RULE_struct_init);
+		EnterRule(_localctx, 86, RULE_struct_init);
 		int _la;
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 409;
+			State = 479;
 			Match(IDENTIFIER);
-			State = 410;
+			State = 480;
 			Match(T__1);
-			State = 419;
+			State = 489;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			if (_la==IDENTIFIER) {
 				{
-				State = 411;
+				State = 481;
 				init_field();
-				State = 416;
+				State = 486;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
-				while (_la==T__14) {
+				while (_la==T__4) {
 					{
 					{
-					State = 412;
-					Match(T__14);
-					State = 413;
+					State = 482;
+					Match(T__4);
+					State = 483;
 					init_field();
 					}
 					}
-					State = 418;
+					State = 488;
 					ErrorHandler.Sync(this);
 					_la = TokenStream.LA(1);
 				}
 				}
 			}
 
-			State = 421;
+			State = 491;
 			Match(T__2);
 			}
 		}
@@ -3394,15 +3871,15 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public Init_fieldContext init_field() {
 		Init_fieldContext _localctx = new Init_fieldContext(Context, State);
-		EnterRule(_localctx, 80, RULE_init_field);
+		EnterRule(_localctx, 88, RULE_init_field);
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 423;
+			State = 493;
 			Match(IDENTIFIER);
-			State = 424;
+			State = 494;
 			Match(T__3);
-			State = 425;
+			State = 495;
 			expression();
 			}
 		}
@@ -3451,19 +3928,19 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public Shader_declContext shader_decl() {
 		Shader_declContext _localctx = new Shader_declContext(Context, State);
-		EnterRule(_localctx, 82, RULE_shader_decl);
+		EnterRule(_localctx, 90, RULE_shader_decl);
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 427;
+			State = 497;
 			Match(SHADER_AT);
-			State = 428;
-			Match(T__12);
-			State = 429;
+			State = 498;
+			Match(T__15);
+			State = 499;
 			shader_type();
-			State = 430;
-			Match(T__13);
-			State = 431;
+			State = 500;
+			Match(T__16);
+			State = 501;
 			function_decl();
 			}
 		}
@@ -3505,12 +3982,12 @@ public partial class RaceLangParser : Parser {
 	[RuleVersion(0)]
 	public Shader_typeContext shader_type() {
 		Shader_typeContext _localctx = new Shader_typeContext(Context, State);
-		EnterRule(_localctx, 84, RULE_shader_type);
+		EnterRule(_localctx, 92, RULE_shader_type);
 		int _la;
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 433;
+			State = 503;
 			_la = TokenStream.LA(1);
 			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 481036337152L) != 0)) ) {
 			ErrorHandler.RecoverInline(this);
@@ -3534,9 +4011,9 @@ public partial class RaceLangParser : Parser {
 
 	public override bool Sempred(RuleContext _localctx, int ruleIndex, int predIndex) {
 		switch (ruleIndex) {
-		case 29: return expr1_sempred((Expr1Context)_localctx, predIndex);
-		case 30: return expr2_sempred((Expr2Context)_localctx, predIndex);
-		case 31: return expr3_sempred((Expr3Context)_localctx, predIndex);
+		case 32: return expr1_sempred((Expr1Context)_localctx, predIndex);
+		case 33: return expr2_sempred((Expr2Context)_localctx, predIndex);
+		case 34: return expr3_sempred((Expr3Context)_localctx, predIndex);
 		}
 		return true;
 	}
@@ -3560,146 +4037,173 @@ public partial class RaceLangParser : Parser {
 	}
 
 	private static int[] _serializedATN = {
-		4,1,63,436,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,6,2,7,
+		4,1,72,506,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,6,2,7,
 		7,7,2,8,7,8,2,9,7,9,2,10,7,10,2,11,7,11,2,12,7,12,2,13,7,13,2,14,7,14,
 		2,15,7,15,2,16,7,16,2,17,7,17,2,18,7,18,2,19,7,19,2,20,7,20,2,21,7,21,
 		2,22,7,22,2,23,7,23,2,24,7,24,2,25,7,25,2,26,7,26,2,27,7,27,2,28,7,28,
 		2,29,7,29,2,30,7,30,2,31,7,31,2,32,7,32,2,33,7,33,2,34,7,34,2,35,7,35,
 		2,36,7,36,2,37,7,37,2,38,7,38,2,39,7,39,2,40,7,40,2,41,7,41,2,42,7,42,
-		1,0,1,0,1,1,5,1,90,8,1,10,1,12,1,93,9,1,1,1,1,1,1,2,1,2,1,2,5,2,100,8,
-		2,10,2,12,2,103,9,2,1,2,4,2,106,8,2,11,2,12,2,107,1,3,1,3,1,3,1,3,1,4,
-		4,4,115,8,4,11,4,12,4,116,1,5,1,5,1,5,1,5,1,5,1,5,1,5,3,5,126,8,5,1,6,
-		1,6,1,6,1,6,5,6,132,8,6,10,6,12,6,135,9,6,1,6,1,6,1,7,1,7,1,7,1,7,1,7,
-		1,8,1,8,1,9,1,9,1,9,1,9,3,9,150,8,9,1,9,1,9,1,9,1,9,1,9,3,9,157,8,9,1,
-		9,1,9,5,9,161,8,9,10,9,12,9,164,9,9,1,9,1,9,1,10,1,10,1,10,5,10,171,8,
-		10,10,10,12,10,174,9,10,1,11,1,11,1,11,1,11,1,12,1,12,1,12,5,12,183,8,
-		12,10,12,12,12,186,9,12,1,13,1,13,1,13,1,13,5,13,192,8,13,10,13,12,13,
-		195,9,13,1,13,1,13,1,14,1,14,1,14,1,14,5,14,203,8,14,10,14,12,14,206,9,
-		14,1,14,1,14,1,15,1,15,1,15,1,15,5,15,214,8,15,10,15,12,15,217,9,15,1,
-		15,1,15,1,16,1,16,1,16,1,16,5,16,225,8,16,10,16,12,16,228,9,16,1,16,1,
-		16,1,17,1,17,1,17,1,17,1,17,1,18,1,18,1,18,1,18,3,18,241,8,18,1,18,1,18,
-		1,18,3,18,246,8,18,1,18,1,18,1,19,1,19,5,19,252,8,19,10,19,12,19,255,9,
-		19,1,19,1,19,1,20,1,20,1,20,1,20,1,20,1,20,3,20,265,8,20,1,21,1,21,3,21,
-		269,8,21,1,21,1,21,1,21,1,21,1,21,3,21,276,8,21,1,21,1,21,1,22,1,22,1,
-		22,5,22,283,8,22,10,22,12,22,286,9,22,1,23,1,23,1,23,1,23,1,23,1,24,1,
-		24,1,24,1,24,1,24,1,24,1,24,3,24,300,8,24,1,25,1,25,1,25,1,25,1,25,1,25,
-		1,26,1,26,1,26,1,27,1,27,3,27,313,8,27,1,27,1,27,1,28,1,28,1,28,3,28,320,
-		8,28,1,29,1,29,1,29,1,29,1,29,1,29,5,29,328,8,29,10,29,12,29,331,9,29,
-		1,30,1,30,1,30,1,30,1,30,1,30,5,30,339,8,30,10,30,12,30,342,9,30,1,31,
-		1,31,1,31,1,31,1,31,1,31,5,31,350,8,31,10,31,12,31,353,9,31,1,32,1,32,
-		1,32,1,32,3,32,359,8,32,1,33,1,33,5,33,363,8,33,10,33,12,33,366,9,33,1,
-		34,1,34,1,34,1,34,3,34,372,8,34,1,34,3,34,375,8,34,1,35,1,35,1,35,5,35,
-		380,8,35,10,35,12,35,383,9,35,1,36,1,36,1,36,1,36,1,36,1,36,1,36,1,36,
-		3,36,393,8,36,1,37,1,37,1,38,1,38,1,38,1,38,5,38,401,8,38,10,38,12,38,
-		404,9,38,3,38,406,8,38,1,38,1,38,1,39,1,39,1,39,1,39,1,39,5,39,415,8,39,
-		10,39,12,39,418,9,39,3,39,420,8,39,1,39,1,39,1,40,1,40,1,40,1,40,1,41,
-		1,41,1,41,1,41,1,41,1,41,1,42,1,42,1,42,0,3,58,60,62,43,0,2,4,6,8,10,12,
-		14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54,56,58,60,
-		62,64,66,68,70,72,74,76,78,80,82,84,0,8,2,0,39,43,61,61,3,0,5,11,57,58,
-		61,61,2,0,17,17,19,22,1,0,23,24,1,0,25,26,1,0,27,32,1,0,57,59,1,0,36,38,
-		443,0,86,1,0,0,0,2,91,1,0,0,0,4,96,1,0,0,0,6,109,1,0,0,0,8,114,1,0,0,0,
-		10,125,1,0,0,0,12,127,1,0,0,0,14,138,1,0,0,0,16,143,1,0,0,0,18,145,1,0,
-		0,0,20,167,1,0,0,0,22,175,1,0,0,0,24,179,1,0,0,0,26,187,1,0,0,0,28,198,
-		1,0,0,0,30,209,1,0,0,0,32,220,1,0,0,0,34,231,1,0,0,0,36,236,1,0,0,0,38,
-		249,1,0,0,0,40,264,1,0,0,0,42,266,1,0,0,0,44,279,1,0,0,0,46,287,1,0,0,
-		0,48,292,1,0,0,0,50,301,1,0,0,0,52,307,1,0,0,0,54,310,1,0,0,0,56,319,1,
-		0,0,0,58,321,1,0,0,0,60,332,1,0,0,0,62,343,1,0,0,0,64,358,1,0,0,0,66,360,
-		1,0,0,0,68,374,1,0,0,0,70,376,1,0,0,0,72,392,1,0,0,0,74,394,1,0,0,0,76,
-		396,1,0,0,0,78,409,1,0,0,0,80,423,1,0,0,0,82,427,1,0,0,0,84,433,1,0,0,
-		0,86,87,7,0,0,0,87,1,1,0,0,0,88,90,3,4,2,0,89,88,1,0,0,0,90,93,1,0,0,0,
-		91,89,1,0,0,0,91,92,1,0,0,0,92,94,1,0,0,0,93,91,1,0,0,0,94,95,5,0,0,1,
-		95,3,1,0,0,0,96,97,5,55,0,0,97,101,5,61,0,0,98,100,3,6,3,0,99,98,1,0,0,
-		0,100,103,1,0,0,0,101,99,1,0,0,0,101,102,1,0,0,0,102,105,1,0,0,0,103,101,
-		1,0,0,0,104,106,3,8,4,0,105,104,1,0,0,0,106,107,1,0,0,0,107,105,1,0,0,
-		0,107,108,1,0,0,0,108,5,1,0,0,0,109,110,5,54,0,0,110,111,5,61,0,0,111,
-		112,5,1,0,0,112,7,1,0,0,0,113,115,3,10,5,0,114,113,1,0,0,0,115,116,1,0,
-		0,0,116,114,1,0,0,0,116,117,1,0,0,0,117,9,1,0,0,0,118,126,3,12,6,0,119,
-		126,3,18,9,0,120,126,3,26,13,0,121,126,3,30,15,0,122,126,3,32,16,0,123,
-		126,3,28,14,0,124,126,3,36,18,0,125,118,1,0,0,0,125,119,1,0,0,0,125,120,
-		1,0,0,0,125,121,1,0,0,0,125,122,1,0,0,0,125,123,1,0,0,0,125,124,1,0,0,
-		0,126,11,1,0,0,0,127,128,5,39,0,0,128,129,5,61,0,0,129,133,5,2,0,0,130,
-		132,3,14,7,0,131,130,1,0,0,0,132,135,1,0,0,0,133,131,1,0,0,0,133,134,1,
-		0,0,0,134,136,1,0,0,0,135,133,1,0,0,0,136,137,5,3,0,0,137,13,1,0,0,0,138,
-		139,3,0,0,0,139,140,5,4,0,0,140,141,3,16,8,0,141,142,5,1,0,0,142,15,1,
-		0,0,0,143,144,7,1,0,0,144,17,1,0,0,0,145,146,5,12,0,0,146,147,5,61,0,0,
-		147,149,5,13,0,0,148,150,3,20,10,0,149,148,1,0,0,0,149,150,1,0,0,0,150,
-		151,1,0,0,0,151,152,5,14,0,0,152,153,5,53,0,0,153,154,5,2,0,0,154,156,
-		5,3,0,0,155,157,5,52,0,0,156,155,1,0,0,0,156,157,1,0,0,0,157,158,1,0,0,
-		0,158,162,5,2,0,0,159,161,3,40,20,0,160,159,1,0,0,0,161,164,1,0,0,0,162,
-		160,1,0,0,0,162,163,1,0,0,0,163,165,1,0,0,0,164,162,1,0,0,0,165,166,5,
-		3,0,0,166,19,1,0,0,0,167,172,3,22,11,0,168,169,5,15,0,0,169,171,3,22,11,
-		0,170,168,1,0,0,0,171,174,1,0,0,0,172,170,1,0,0,0,172,173,1,0,0,0,173,
-		21,1,0,0,0,174,172,1,0,0,0,175,176,5,61,0,0,176,177,5,4,0,0,177,178,3,
-		16,8,0,178,23,1,0,0,0,179,184,5,61,0,0,180,181,5,15,0,0,181,183,5,61,0,
-		0,182,180,1,0,0,0,183,186,1,0,0,0,184,182,1,0,0,0,184,185,1,0,0,0,185,
-		25,1,0,0,0,186,184,1,0,0,0,187,188,5,40,0,0,188,189,5,61,0,0,189,193,5,
-		2,0,0,190,192,3,34,17,0,191,190,1,0,0,0,192,195,1,0,0,0,193,191,1,0,0,
-		0,193,194,1,0,0,0,194,196,1,0,0,0,195,193,1,0,0,0,196,197,5,3,0,0,197,
-		27,1,0,0,0,198,199,5,41,0,0,199,200,5,61,0,0,200,204,5,2,0,0,201,203,3,
-		34,17,0,202,201,1,0,0,0,203,206,1,0,0,0,204,202,1,0,0,0,204,205,1,0,0,
-		0,205,207,1,0,0,0,206,204,1,0,0,0,207,208,5,3,0,0,208,29,1,0,0,0,209,210,
-		5,42,0,0,210,211,5,61,0,0,211,215,5,2,0,0,212,214,3,34,17,0,213,212,1,
-		0,0,0,214,217,1,0,0,0,215,213,1,0,0,0,215,216,1,0,0,0,216,218,1,0,0,0,
-		217,215,1,0,0,0,218,219,5,3,0,0,219,31,1,0,0,0,220,221,5,43,0,0,221,222,
-		5,61,0,0,222,226,5,2,0,0,223,225,3,34,17,0,224,223,1,0,0,0,225,228,1,0,
-		0,0,226,224,1,0,0,0,226,227,1,0,0,0,227,229,1,0,0,0,228,226,1,0,0,0,229,
-		230,5,3,0,0,230,33,1,0,0,0,231,232,3,0,0,0,232,233,5,4,0,0,233,234,3,72,
-		36,0,234,235,5,1,0,0,235,35,1,0,0,0,236,237,5,44,0,0,237,238,5,61,0,0,
-		238,240,5,13,0,0,239,241,3,20,10,0,240,239,1,0,0,0,240,241,1,0,0,0,241,
-		242,1,0,0,0,242,245,5,14,0,0,243,244,5,16,0,0,244,246,3,16,8,0,245,243,
-		1,0,0,0,245,246,1,0,0,0,246,247,1,0,0,0,247,248,3,38,19,0,248,37,1,0,0,
-		0,249,253,5,2,0,0,250,252,3,40,20,0,251,250,1,0,0,0,252,255,1,0,0,0,253,
-		251,1,0,0,0,253,254,1,0,0,0,254,256,1,0,0,0,255,253,1,0,0,0,256,257,5,
-		3,0,0,257,39,1,0,0,0,258,265,3,42,21,0,259,265,3,46,23,0,260,265,3,48,
-		24,0,261,265,3,50,25,0,262,265,3,52,26,0,263,265,3,54,27,0,264,258,1,0,
-		0,0,264,259,1,0,0,0,264,260,1,0,0,0,264,261,1,0,0,0,264,262,1,0,0,0,264,
-		263,1,0,0,0,265,41,1,0,0,0,266,268,5,45,0,0,267,269,5,46,0,0,268,267,1,
-		0,0,0,268,269,1,0,0,0,269,270,1,0,0,0,270,271,5,61,0,0,271,272,5,4,0,0,
-		272,275,3,16,8,0,273,274,5,17,0,0,274,276,3,72,36,0,275,273,1,0,0,0,275,
-		276,1,0,0,0,276,277,1,0,0,0,277,278,5,1,0,0,278,43,1,0,0,0,279,284,3,0,
-		0,0,280,281,5,18,0,0,281,283,3,0,0,0,282,280,1,0,0,0,283,286,1,0,0,0,284,
-		282,1,0,0,0,284,285,1,0,0,0,285,45,1,0,0,0,286,284,1,0,0,0,287,288,3,44,
-		22,0,288,289,7,2,0,0,289,290,3,56,28,0,290,291,5,1,0,0,291,47,1,0,0,0,
-		292,293,5,48,0,0,293,294,5,13,0,0,294,295,3,56,28,0,295,296,5,14,0,0,296,
-		299,3,38,19,0,297,298,5,49,0,0,298,300,3,38,19,0,299,297,1,0,0,0,299,300,
-		1,0,0,0,300,49,1,0,0,0,301,302,5,50,0,0,302,303,5,61,0,0,303,304,5,51,
-		0,0,304,305,3,56,28,0,305,306,3,38,19,0,306,51,1,0,0,0,307,308,3,56,28,
-		0,308,309,5,1,0,0,309,53,1,0,0,0,310,312,5,47,0,0,311,313,3,56,28,0,312,
-		311,1,0,0,0,312,313,1,0,0,0,313,314,1,0,0,0,314,315,5,1,0,0,315,55,1,0,
-		0,0,316,320,3,58,29,0,317,320,3,66,33,0,318,320,3,72,36,0,319,316,1,0,
-		0,0,319,317,1,0,0,0,319,318,1,0,0,0,320,57,1,0,0,0,321,322,6,29,-1,0,322,
-		323,3,60,30,0,323,329,1,0,0,0,324,325,10,2,0,0,325,326,7,3,0,0,326,328,
-		3,60,30,0,327,324,1,0,0,0,328,331,1,0,0,0,329,327,1,0,0,0,329,330,1,0,
-		0,0,330,59,1,0,0,0,331,329,1,0,0,0,332,333,6,30,-1,0,333,334,3,62,31,0,
-		334,340,1,0,0,0,335,336,10,2,0,0,336,337,7,4,0,0,337,339,3,62,31,0,338,
-		335,1,0,0,0,339,342,1,0,0,0,340,338,1,0,0,0,340,341,1,0,0,0,341,61,1,0,
-		0,0,342,340,1,0,0,0,343,344,6,31,-1,0,344,345,3,64,32,0,345,351,1,0,0,
-		0,346,347,10,2,0,0,347,348,7,5,0,0,348,350,3,64,32,0,349,346,1,0,0,0,350,
-		353,1,0,0,0,351,349,1,0,0,0,351,352,1,0,0,0,352,63,1,0,0,0,353,351,1,0,
-		0,0,354,355,5,26,0,0,355,359,3,64,32,0,356,357,5,33,0,0,357,359,3,64,32,
-		0,358,354,1,0,0,0,358,356,1,0,0,0,359,65,1,0,0,0,360,364,5,61,0,0,361,
-		363,3,68,34,0,362,361,1,0,0,0,363,366,1,0,0,0,364,362,1,0,0,0,364,365,
-		1,0,0,0,365,67,1,0,0,0,366,364,1,0,0,0,367,368,5,18,0,0,368,375,5,61,0,
-		0,369,371,5,13,0,0,370,372,3,70,35,0,371,370,1,0,0,0,371,372,1,0,0,0,372,
-		373,1,0,0,0,373,375,5,14,0,0,374,367,1,0,0,0,374,369,1,0,0,0,375,69,1,
-		0,0,0,376,381,3,56,28,0,377,378,5,15,0,0,378,380,3,56,28,0,379,377,1,0,
-		0,0,380,383,1,0,0,0,381,379,1,0,0,0,381,382,1,0,0,0,382,71,1,0,0,0,383,
-		381,1,0,0,0,384,393,3,74,37,0,385,393,5,61,0,0,386,393,3,76,38,0,387,393,
-		3,78,39,0,388,389,5,13,0,0,389,390,3,56,28,0,390,391,5,14,0,0,391,393,
-		1,0,0,0,392,384,1,0,0,0,392,385,1,0,0,0,392,386,1,0,0,0,392,387,1,0,0,
-		0,392,388,1,0,0,0,393,73,1,0,0,0,394,395,7,6,0,0,395,75,1,0,0,0,396,405,
-		5,34,0,0,397,402,3,56,28,0,398,399,5,15,0,0,399,401,3,56,28,0,400,398,
-		1,0,0,0,401,404,1,0,0,0,402,400,1,0,0,0,402,403,1,0,0,0,403,406,1,0,0,
-		0,404,402,1,0,0,0,405,397,1,0,0,0,405,406,1,0,0,0,406,407,1,0,0,0,407,
-		408,5,35,0,0,408,77,1,0,0,0,409,410,5,61,0,0,410,419,5,2,0,0,411,416,3,
-		80,40,0,412,413,5,15,0,0,413,415,3,80,40,0,414,412,1,0,0,0,415,418,1,0,
-		0,0,416,414,1,0,0,0,416,417,1,0,0,0,417,420,1,0,0,0,418,416,1,0,0,0,419,
-		411,1,0,0,0,419,420,1,0,0,0,420,421,1,0,0,0,421,422,5,3,0,0,422,79,1,0,
-		0,0,423,424,5,61,0,0,424,425,5,4,0,0,425,426,3,56,28,0,426,81,1,0,0,0,
-		427,428,5,56,0,0,428,429,5,13,0,0,429,430,3,84,42,0,430,431,5,14,0,0,431,
-		432,3,36,18,0,432,83,1,0,0,0,433,434,7,7,0,0,434,85,1,0,0,0,38,91,101,
-		107,116,125,133,149,156,162,172,184,193,204,215,226,240,245,253,264,268,
-		275,284,299,312,319,329,340,351,358,364,371,374,381,392,402,405,416,419
+		2,43,7,43,2,44,7,44,2,45,7,45,2,46,7,46,1,0,1,0,1,1,5,1,98,8,1,10,1,12,
+		1,101,9,1,1,1,1,1,1,2,1,2,1,2,5,2,108,8,2,10,2,12,2,111,9,2,1,2,4,2,114,
+		8,2,11,2,12,2,115,1,3,1,3,1,3,1,3,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,
+		1,4,1,4,3,4,133,8,4,1,5,1,5,1,5,1,5,5,5,139,8,5,10,5,12,5,142,9,5,1,5,
+		1,5,1,6,1,6,1,6,1,6,1,6,1,7,1,7,1,7,1,7,1,7,1,7,5,7,157,8,7,10,7,12,7,
+		160,9,7,1,7,1,7,1,8,1,8,1,8,3,8,167,8,8,1,9,1,9,1,9,1,9,1,9,1,9,1,10,1,
+		10,1,10,1,10,1,10,1,10,1,10,1,10,1,10,1,10,1,10,1,10,1,10,1,10,1,10,1,
+		10,1,10,1,10,3,10,193,8,10,1,11,1,11,1,11,1,11,3,11,199,8,11,1,11,1,11,
+		1,11,1,11,1,11,1,11,3,11,207,8,11,1,11,1,11,5,11,211,8,11,10,11,12,11,
+		214,9,11,1,11,1,11,1,12,1,12,1,12,5,12,221,8,12,10,12,12,12,224,9,12,1,
+		13,1,13,1,13,1,13,1,14,1,14,1,14,5,14,233,8,14,10,14,12,14,236,9,14,1,
+		15,1,15,1,15,1,15,5,15,242,8,15,10,15,12,15,245,9,15,1,15,1,15,1,16,1,
+		16,1,16,1,16,5,16,253,8,16,10,16,12,16,256,9,16,1,16,1,16,1,17,1,17,1,
+		17,1,17,5,17,264,8,17,10,17,12,17,267,9,17,1,17,1,17,1,18,1,18,1,18,1,
+		18,5,18,275,8,18,10,18,12,18,278,9,18,1,18,1,18,1,19,1,19,1,19,1,19,1,
+		19,1,20,1,20,1,20,1,20,1,20,3,20,292,8,20,1,20,1,20,1,20,3,20,297,8,20,
+		1,21,1,21,1,21,1,21,3,21,303,8,21,1,21,1,21,1,21,3,21,308,8,21,1,21,1,
+		21,1,22,1,22,5,22,314,8,22,10,22,12,22,317,9,22,1,22,1,22,1,23,1,23,1,
+		23,1,23,1,23,1,23,3,23,327,8,23,1,24,1,24,3,24,331,8,24,1,24,1,24,1,24,
+		1,24,1,24,3,24,338,8,24,1,24,1,24,1,25,1,25,1,25,5,25,345,8,25,10,25,12,
+		25,348,9,25,1,26,1,26,1,26,1,26,1,26,1,27,1,27,1,27,1,27,1,27,1,27,1,27,
+		3,27,362,8,27,1,28,1,28,1,28,1,28,1,28,1,28,1,29,1,29,1,29,1,30,1,30,3,
+		30,375,8,30,1,30,1,30,1,31,1,31,1,31,3,31,382,8,31,1,32,1,32,1,32,1,32,
+		1,32,1,32,5,32,390,8,32,10,32,12,32,393,9,32,1,33,1,33,1,33,1,33,1,33,
+		1,33,5,33,401,8,33,10,33,12,33,404,9,33,1,34,1,34,1,34,1,34,1,34,1,34,
+		5,34,412,8,34,10,34,12,34,415,9,34,1,35,1,35,1,35,1,35,3,35,421,8,35,1,
+		36,1,36,5,36,425,8,36,10,36,12,36,428,9,36,1,37,1,37,1,37,1,37,3,37,434,
+		8,37,1,37,3,37,437,8,37,1,38,1,38,1,38,5,38,442,8,38,10,38,12,38,445,9,
+		38,1,39,1,39,1,39,1,39,1,39,1,39,1,39,1,39,1,39,3,39,456,8,39,1,40,1,40,
+		1,40,3,40,461,8,40,1,40,1,40,1,41,1,41,1,42,1,42,1,42,1,42,5,42,471,8,
+		42,10,42,12,42,474,9,42,3,42,476,8,42,1,42,1,42,1,43,1,43,1,43,1,43,1,
+		43,5,43,485,8,43,10,43,12,43,488,9,43,3,43,490,8,43,1,43,1,43,1,44,1,44,
+		1,44,1,44,1,45,1,45,1,45,1,45,1,45,1,45,1,46,1,46,1,46,0,3,64,66,68,47,
+		0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,
+		50,52,54,56,58,60,62,64,66,68,70,72,74,76,78,80,82,84,86,88,90,92,0,8,
+		2,0,39,43,70,70,2,0,6,6,20,23,2,0,13,13,24,24,1,0,25,26,1,0,27,32,1,0,
+		60,62,1,0,67,69,1,0,36,38,532,0,94,1,0,0,0,2,99,1,0,0,0,4,104,1,0,0,0,
+		6,117,1,0,0,0,8,132,1,0,0,0,10,134,1,0,0,0,12,145,1,0,0,0,14,150,1,0,0,
+		0,16,163,1,0,0,0,18,168,1,0,0,0,20,192,1,0,0,0,22,194,1,0,0,0,24,217,1,
+		0,0,0,26,225,1,0,0,0,28,229,1,0,0,0,30,237,1,0,0,0,32,248,1,0,0,0,34,259,
+		1,0,0,0,36,270,1,0,0,0,38,281,1,0,0,0,40,286,1,0,0,0,42,298,1,0,0,0,44,
+		311,1,0,0,0,46,326,1,0,0,0,48,328,1,0,0,0,50,341,1,0,0,0,52,349,1,0,0,
+		0,54,354,1,0,0,0,56,363,1,0,0,0,58,369,1,0,0,0,60,372,1,0,0,0,62,381,1,
+		0,0,0,64,383,1,0,0,0,66,394,1,0,0,0,68,405,1,0,0,0,70,420,1,0,0,0,72,422,
+		1,0,0,0,74,436,1,0,0,0,76,438,1,0,0,0,78,455,1,0,0,0,80,457,1,0,0,0,82,
+		464,1,0,0,0,84,466,1,0,0,0,86,479,1,0,0,0,88,493,1,0,0,0,90,497,1,0,0,
+		0,92,503,1,0,0,0,94,95,7,0,0,0,95,1,1,0,0,0,96,98,3,4,2,0,97,96,1,0,0,
+		0,98,101,1,0,0,0,99,97,1,0,0,0,99,100,1,0,0,0,100,102,1,0,0,0,101,99,1,
+		0,0,0,102,103,5,0,0,1,103,3,1,0,0,0,104,105,5,58,0,0,105,109,5,70,0,0,
+		106,108,3,6,3,0,107,106,1,0,0,0,108,111,1,0,0,0,109,107,1,0,0,0,109,110,
+		1,0,0,0,110,113,1,0,0,0,111,109,1,0,0,0,112,114,3,8,4,0,113,112,1,0,0,
+		0,114,115,1,0,0,0,115,113,1,0,0,0,115,116,1,0,0,0,116,5,1,0,0,0,117,118,
+		5,57,0,0,118,119,5,70,0,0,119,120,5,1,0,0,120,7,1,0,0,0,121,133,3,10,5,
+		0,122,133,3,14,7,0,123,133,3,22,11,0,124,133,3,30,15,0,125,133,3,34,17,
+		0,126,133,3,36,18,0,127,133,3,32,16,0,128,133,3,42,21,0,129,133,3,40,20,
+		0,130,133,3,90,45,0,131,133,3,18,9,0,132,121,1,0,0,0,132,122,1,0,0,0,132,
+		123,1,0,0,0,132,124,1,0,0,0,132,125,1,0,0,0,132,126,1,0,0,0,132,127,1,
+		0,0,0,132,128,1,0,0,0,132,129,1,0,0,0,132,130,1,0,0,0,132,131,1,0,0,0,
+		133,9,1,0,0,0,134,135,5,39,0,0,135,136,5,70,0,0,136,140,5,2,0,0,137,139,
+		3,12,6,0,138,137,1,0,0,0,139,142,1,0,0,0,140,138,1,0,0,0,140,141,1,0,0,
+		0,141,143,1,0,0,0,142,140,1,0,0,0,143,144,5,3,0,0,144,11,1,0,0,0,145,146,
+		3,0,0,0,146,147,5,4,0,0,147,148,3,20,10,0,148,149,5,1,0,0,149,13,1,0,0,
+		0,150,151,5,46,0,0,151,152,5,70,0,0,152,153,5,2,0,0,153,158,3,16,8,0,154,
+		155,5,5,0,0,155,157,3,16,8,0,156,154,1,0,0,0,157,160,1,0,0,0,158,156,1,
+		0,0,0,158,159,1,0,0,0,159,161,1,0,0,0,160,158,1,0,0,0,161,162,5,3,0,0,
+		162,15,1,0,0,0,163,166,5,70,0,0,164,165,5,6,0,0,165,167,5,69,0,0,166,164,
+		1,0,0,0,166,167,1,0,0,0,167,17,1,0,0,0,168,169,5,47,0,0,169,170,5,70,0,
+		0,170,171,5,6,0,0,171,172,3,20,10,0,172,173,5,1,0,0,173,19,1,0,0,0,174,
+		193,5,7,0,0,175,193,5,8,0,0,176,193,5,9,0,0,177,193,5,10,0,0,178,193,5,
+		66,0,0,179,193,5,68,0,0,180,193,5,60,0,0,181,193,5,61,0,0,182,193,5,62,
+		0,0,183,193,5,11,0,0,184,193,5,70,0,0,185,193,5,12,0,0,186,187,5,13,0,
+		0,187,193,5,12,0,0,188,189,5,13,0,0,189,193,5,70,0,0,190,191,5,14,0,0,
+		191,193,3,20,10,0,192,174,1,0,0,0,192,175,1,0,0,0,192,176,1,0,0,0,192,
+		177,1,0,0,0,192,178,1,0,0,0,192,179,1,0,0,0,192,180,1,0,0,0,192,181,1,
+		0,0,0,192,182,1,0,0,0,192,183,1,0,0,0,192,184,1,0,0,0,192,185,1,0,0,0,
+		192,186,1,0,0,0,192,188,1,0,0,0,192,190,1,0,0,0,193,21,1,0,0,0,194,195,
+		5,15,0,0,195,196,5,70,0,0,196,198,5,16,0,0,197,199,3,24,12,0,198,197,1,
+		0,0,0,198,199,1,0,0,0,199,200,1,0,0,0,200,201,5,17,0,0,201,202,5,56,0,
+		0,202,203,5,2,0,0,203,204,3,28,14,0,204,206,5,3,0,0,205,207,5,55,0,0,206,
+		205,1,0,0,0,206,207,1,0,0,0,207,208,1,0,0,0,208,212,5,2,0,0,209,211,3,
+		46,23,0,210,209,1,0,0,0,211,214,1,0,0,0,212,210,1,0,0,0,212,213,1,0,0,
+		0,213,215,1,0,0,0,214,212,1,0,0,0,215,216,5,3,0,0,216,23,1,0,0,0,217,222,
+		3,26,13,0,218,219,5,5,0,0,219,221,3,26,13,0,220,218,1,0,0,0,221,224,1,
+		0,0,0,222,220,1,0,0,0,222,223,1,0,0,0,223,25,1,0,0,0,224,222,1,0,0,0,225,
+		226,5,70,0,0,226,227,5,4,0,0,227,228,3,20,10,0,228,27,1,0,0,0,229,234,
+		5,70,0,0,230,231,5,5,0,0,231,233,5,70,0,0,232,230,1,0,0,0,233,236,1,0,
+		0,0,234,232,1,0,0,0,234,235,1,0,0,0,235,29,1,0,0,0,236,234,1,0,0,0,237,
+		238,5,40,0,0,238,239,5,70,0,0,239,243,5,2,0,0,240,242,3,38,19,0,241,240,
+		1,0,0,0,242,245,1,0,0,0,243,241,1,0,0,0,243,244,1,0,0,0,244,246,1,0,0,
+		0,245,243,1,0,0,0,246,247,5,3,0,0,247,31,1,0,0,0,248,249,5,41,0,0,249,
+		250,5,70,0,0,250,254,5,2,0,0,251,253,3,38,19,0,252,251,1,0,0,0,253,256,
+		1,0,0,0,254,252,1,0,0,0,254,255,1,0,0,0,255,257,1,0,0,0,256,254,1,0,0,
+		0,257,258,5,3,0,0,258,33,1,0,0,0,259,260,5,42,0,0,260,261,5,70,0,0,261,
+		265,5,2,0,0,262,264,3,38,19,0,263,262,1,0,0,0,264,267,1,0,0,0,265,263,
+		1,0,0,0,265,266,1,0,0,0,266,268,1,0,0,0,267,265,1,0,0,0,268,269,5,3,0,
+		0,269,35,1,0,0,0,270,271,5,43,0,0,271,272,5,70,0,0,272,276,5,2,0,0,273,
+		275,3,38,19,0,274,273,1,0,0,0,275,278,1,0,0,0,276,274,1,0,0,0,276,277,
+		1,0,0,0,277,279,1,0,0,0,278,276,1,0,0,0,279,280,5,3,0,0,280,37,1,0,0,0,
+		281,282,3,0,0,0,282,283,5,4,0,0,283,284,3,78,39,0,284,285,5,1,0,0,285,
+		39,1,0,0,0,286,287,5,45,0,0,287,288,5,44,0,0,288,289,5,70,0,0,289,291,
+		5,16,0,0,290,292,3,24,12,0,291,290,1,0,0,0,291,292,1,0,0,0,292,293,1,0,
+		0,0,293,296,5,17,0,0,294,295,5,18,0,0,295,297,3,20,10,0,296,294,1,0,0,
+		0,296,297,1,0,0,0,297,41,1,0,0,0,298,299,5,44,0,0,299,300,5,70,0,0,300,
+		302,5,16,0,0,301,303,3,24,12,0,302,301,1,0,0,0,302,303,1,0,0,0,303,304,
+		1,0,0,0,304,307,5,17,0,0,305,306,5,18,0,0,306,308,3,20,10,0,307,305,1,
+		0,0,0,307,308,1,0,0,0,308,309,1,0,0,0,309,310,3,44,22,0,310,43,1,0,0,0,
+		311,315,5,2,0,0,312,314,3,46,23,0,313,312,1,0,0,0,314,317,1,0,0,0,315,
+		313,1,0,0,0,315,316,1,0,0,0,316,318,1,0,0,0,317,315,1,0,0,0,318,319,5,
+		3,0,0,319,45,1,0,0,0,320,327,3,48,24,0,321,327,3,52,26,0,322,327,3,54,
+		27,0,323,327,3,56,28,0,324,327,3,58,29,0,325,327,3,60,30,0,326,320,1,0,
+		0,0,326,321,1,0,0,0,326,322,1,0,0,0,326,323,1,0,0,0,326,324,1,0,0,0,326,
+		325,1,0,0,0,327,47,1,0,0,0,328,330,5,48,0,0,329,331,5,49,0,0,330,329,1,
+		0,0,0,330,331,1,0,0,0,331,332,1,0,0,0,332,333,5,70,0,0,333,334,5,4,0,0,
+		334,337,3,20,10,0,335,336,5,6,0,0,336,338,3,78,39,0,337,335,1,0,0,0,337,
+		338,1,0,0,0,338,339,1,0,0,0,339,340,5,1,0,0,340,49,1,0,0,0,341,346,3,0,
+		0,0,342,343,5,19,0,0,343,345,3,0,0,0,344,342,1,0,0,0,345,348,1,0,0,0,346,
+		344,1,0,0,0,346,347,1,0,0,0,347,51,1,0,0,0,348,346,1,0,0,0,349,350,3,50,
+		25,0,350,351,7,1,0,0,351,352,3,62,31,0,352,353,5,1,0,0,353,53,1,0,0,0,
+		354,355,5,51,0,0,355,356,5,16,0,0,356,357,3,62,31,0,357,358,5,17,0,0,358,
+		361,3,44,22,0,359,360,5,52,0,0,360,362,3,44,22,0,361,359,1,0,0,0,361,362,
+		1,0,0,0,362,55,1,0,0,0,363,364,5,53,0,0,364,365,5,70,0,0,365,366,5,54,
+		0,0,366,367,3,62,31,0,367,368,3,44,22,0,368,57,1,0,0,0,369,370,3,62,31,
+		0,370,371,5,1,0,0,371,59,1,0,0,0,372,374,5,50,0,0,373,375,3,62,31,0,374,
+		373,1,0,0,0,374,375,1,0,0,0,375,376,1,0,0,0,376,377,5,1,0,0,377,61,1,0,
+		0,0,378,382,3,64,32,0,379,382,3,72,36,0,380,382,3,78,39,0,381,378,1,0,
+		0,0,381,379,1,0,0,0,381,380,1,0,0,0,382,63,1,0,0,0,383,384,6,32,-1,0,384,
+		385,3,66,33,0,385,391,1,0,0,0,386,387,10,2,0,0,387,388,7,2,0,0,388,390,
+		3,66,33,0,389,386,1,0,0,0,390,393,1,0,0,0,391,389,1,0,0,0,391,392,1,0,
+		0,0,392,65,1,0,0,0,393,391,1,0,0,0,394,395,6,33,-1,0,395,396,3,68,34,0,
+		396,402,1,0,0,0,397,398,10,2,0,0,398,399,7,3,0,0,399,401,3,68,34,0,400,
+		397,1,0,0,0,401,404,1,0,0,0,402,400,1,0,0,0,402,403,1,0,0,0,403,67,1,0,
+		0,0,404,402,1,0,0,0,405,406,6,34,-1,0,406,407,3,70,35,0,407,413,1,0,0,
+		0,408,409,10,2,0,0,409,410,7,4,0,0,410,412,3,70,35,0,411,408,1,0,0,0,412,
+		415,1,0,0,0,413,411,1,0,0,0,413,414,1,0,0,0,414,69,1,0,0,0,415,413,1,0,
+		0,0,416,417,5,26,0,0,417,421,3,70,35,0,418,419,5,33,0,0,419,421,3,70,35,
+		0,420,416,1,0,0,0,420,418,1,0,0,0,421,71,1,0,0,0,422,426,5,70,0,0,423,
+		425,3,74,37,0,424,423,1,0,0,0,425,428,1,0,0,0,426,424,1,0,0,0,426,427,
+		1,0,0,0,427,73,1,0,0,0,428,426,1,0,0,0,429,430,5,19,0,0,430,437,5,70,0,
+		0,431,433,5,16,0,0,432,434,3,76,38,0,433,432,1,0,0,0,433,434,1,0,0,0,434,
+		435,1,0,0,0,435,437,5,17,0,0,436,429,1,0,0,0,436,431,1,0,0,0,437,75,1,
+		0,0,0,438,443,3,62,31,0,439,440,5,5,0,0,440,442,3,62,31,0,441,439,1,0,
+		0,0,442,445,1,0,0,0,443,441,1,0,0,0,443,444,1,0,0,0,444,77,1,0,0,0,445,
+		443,1,0,0,0,446,456,3,82,41,0,447,456,5,70,0,0,448,456,3,80,40,0,449,456,
+		3,84,42,0,450,456,3,86,43,0,451,452,5,16,0,0,452,453,3,62,31,0,453,454,
+		5,17,0,0,454,456,1,0,0,0,455,446,1,0,0,0,455,447,1,0,0,0,455,448,1,0,0,
+		0,455,449,1,0,0,0,455,450,1,0,0,0,455,451,1,0,0,0,456,79,1,0,0,0,457,458,
+		7,5,0,0,458,460,5,16,0,0,459,461,3,76,38,0,460,459,1,0,0,0,460,461,1,0,
+		0,0,461,462,1,0,0,0,462,463,5,17,0,0,463,81,1,0,0,0,464,465,7,6,0,0,465,
+		83,1,0,0,0,466,475,5,34,0,0,467,472,3,62,31,0,468,469,5,5,0,0,469,471,
+		3,62,31,0,470,468,1,0,0,0,471,474,1,0,0,0,472,470,1,0,0,0,472,473,1,0,
+		0,0,473,476,1,0,0,0,474,472,1,0,0,0,475,467,1,0,0,0,475,476,1,0,0,0,476,
+		477,1,0,0,0,477,478,5,35,0,0,478,85,1,0,0,0,479,480,5,70,0,0,480,489,5,
+		2,0,0,481,486,3,88,44,0,482,483,5,5,0,0,483,485,3,88,44,0,484,482,1,0,
+		0,0,485,488,1,0,0,0,486,484,1,0,0,0,486,487,1,0,0,0,487,490,1,0,0,0,488,
+		486,1,0,0,0,489,481,1,0,0,0,489,490,1,0,0,0,490,491,1,0,0,0,491,492,5,
+		3,0,0,492,87,1,0,0,0,493,494,5,70,0,0,494,495,5,4,0,0,495,496,3,62,31,
+		0,496,89,1,0,0,0,497,498,5,59,0,0,498,499,5,16,0,0,499,500,3,92,46,0,500,
+		501,5,17,0,0,501,502,3,42,21,0,502,91,1,0,0,0,503,504,7,7,0,0,504,93,1,
+		0,0,0,43,99,109,115,132,140,158,166,192,198,206,212,222,234,243,254,265,
+		276,291,296,302,307,315,326,330,337,346,361,374,381,391,402,413,420,426,
+		433,436,443,455,460,472,475,486,489
 	};
 
 	public static readonly ATN _ATN =

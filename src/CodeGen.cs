@@ -1,11 +1,14 @@
 using System;
+using System.Linq;
 using System.Text;
+using System.Text.Json.Serialization;
 using Generated;
 
-class CodeGen
+class CodeGenC
 {
-    string structDeclName;
+
     public bool include;
+    bool vec3Declared = false;
 
     public string GenIncludeIO()
     {
@@ -19,9 +22,9 @@ class CodeGen
 
         foreach (var f in structDecl.Fields)
         {
-            sb.AppendLine(GenFieldDecl(f));
+            sb.AppendLine(GenFieldDecl(f, sb));
         }
-        structDeclName = structDecl.Name;
+        string structDeclName = structDecl.Name;
         sb.AppendLine($"}} {structDeclName};");
         return sb.ToString();
     }
@@ -32,11 +35,29 @@ class CodeGen
             "i32" => "int",
             "f32" => "float",
             "string" => "char *",
-            _ => "unknown type",
+            "vec3" => "vec3",
+            // "Engine" => "Engine",
+            "RigidBody" => "RigidBody",
+            _ => throw new Exception("unknown type " + raceType)
+
         };
 
-    public string GenFieldDecl(FieldDeclNode fieldDecl)
+    string GenVec3()
     {
+        return @"typedef struct {
+    float x, y, z;
+} vec3;" + '\n';
+    }
+    public string GenFieldDecl(FieldDeclNode fieldDecl, StringBuilder sb)
+    {
+        if (fieldDecl.Type == "vec3" && !vec3Declared)
+        {
+
+            sb.Insert(0, GenVec3());
+
+            vec3Declared = true;
+
+        }
         return $"{MapType(fieldDecl.Type)} {fieldDecl.Name};";
     }
 
@@ -47,6 +68,12 @@ class CodeGen
     public string GenEngineInstance(EngineInstanceNode engineInstance)
     {
         var sb = new StringBuilder();
+
+        static string TitleCase(string s) => char.ToUpper(s[0]) + s.Substring(1);
+
+        string structDeclName = TitleCase(engineInstance.Kind);
+
+        Console.WriteLine("structDeclName " + structDeclName);
 
         sb.AppendLine($"{structDeclName} {engineInstance?.Name} = {{");
         if (engineInstance.Fields != null)
@@ -90,17 +117,72 @@ class CodeGen
 
     public string GenFieldValue(FieldValueNode fieldValue, bool isComma)
     {
+        Console.WriteLine("value node name " + fieldValue.Name);
+
+        // number
         if (fieldValue.ValueNode is NumberLiteralExpr num)
         {
+            if (num.Value.EndsWith("kg"))
+            {
+                num.Value = num.Value[..num.Value.IndexOf("kg")];
+
+
+                if (num.Value.Contains('.'))
+                {
+                    num.Value += 'f';
+
+                }
+                return NameValue(fieldValue.Name, num.Value, isComma);
+            }
+
+            else if (num.Value.Contains('.'))
+            {
+                num.Value += 'f';
+                return NameValue(fieldValue.Name, num.Value, isComma);
+
+            }
+
+
             return NameValue(fieldValue.Name, num.Value, isComma);
+
         }
+        /*     
+        ```race
+        pos: vec3(0,0,0),
+        vel: vec3(0, 0, 1)
+        ```
+        ```c
+        .pos = {0.0f, 0.0f, 0.0f},
+        .vel = {0.0f, 0.0f, 1.0f}
+        ```
+
+        */ 
+
+        else if (fieldValue.ValueNode is TypeCtorNode typeCtor && typeCtor.Type == "vec3")
+        {
+            string args = string.Join(", ", typeCtor.Arguments
+         .Select(arg => (arg as NumberLiteralExpr).Value + "f"));
+
+            string lbrace = "{";
+            string rbrace = "}";
+            string value = $"{lbrace}{args}{rbrace}";
+
+            Console.WriteLine(value);
+
+            return NameValue(fieldValue.Name, value, isComma);
+        }
+        //  string
         else if (fieldValue.ValueNode is StringLiteralExpr str)
         {
             return NameValue(fieldValue.Name, str.Value, isComma);
         }
+        // bool
         else if (fieldValue.ValueNode is BoolLiteralExpr boolLit)
         {
             return NameValue(fieldValue.Name, boolLit.Value.ToString(), isComma);
+        }
+        else{
+            Console.WriteLine("wrong match");
         }
 
         return "";
@@ -140,9 +222,11 @@ class CodeGen
 
                 return GenMemberAccess(memberAccess);
             case IdentifierExprNode idExpr:
-            {
-                return idExpr.Name;
-            }
+                {
+                    return idExpr.Name;
+                }
+
+
         }
         return "";
     }
@@ -151,12 +235,23 @@ class CodeGen
     public string GenVarDecl(VarDeclNode varDecl)
     {
         var sb = new StringBuilder();
-        var value = (varDecl.Initializer as NumberLiteralExpr).Value;
-        if (value.EndsWith("Nm"))
-        {
-            value = value.Remove(value.IndexOf("Nm"));
 
-            sb.AppendLine($"{MapType(varDecl.Type)} {varDecl.Name} = {value};");
+
+        if (varDecl.Initializer is NumberLiteralExpr init)
+        {
+
+            var value = init.Value;
+            if (value.EndsWith("Nm"))
+            {
+                value = value[..value.IndexOf("Nm")];
+
+                sb.AppendLine($"{MapType(varDecl.Type)} {varDecl.Name} = {value};");
+            }
+        }
+        else if (varDecl.Initializer is StructInitNode structInit)
+        {
+
+            sb.AppendLine($"{MapType(varDecl.Type)} {varDecl.Name} =    {GenStructInit(structInit)}");
         }
 
         return sb.ToString();
@@ -199,7 +294,63 @@ class CodeGen
 
                 str += $"printf(\"{firstArgValue}";
 
-                str += "%d";
+
+
+                if (secondArg is MemberAccessNode ma)
+                {
+                    string fmt = "%d";
+
+                    if (ma.Target is IdentifierExprNode targetId &&
+                     AstVisitor.Instances.TryGetValue(targetId.Name, out var inst) &&
+                    inst.Fields != null &&
+                     ma.Member is IdentifierExprNode memberId)
+                    {
+                        var field = inst.Fields.FirstOrDefault(f => f.Name == memberId.Name);
+                        Console.WriteLine("field type " + field?.Type);
+
+                        // float or int
+                        fmt = field?.Type == "f32" ? "%.2f" : "%d";
+
+
+                    }
+
+                   else if (ma.Target is IdentifierExprNode tId &&
+                         AstVisitor.SymbolTable.TryGetValue(tId.Name, out var varNode) &&
+                        varNode is VarDeclNode varDecl &&
+                        AstVisitor.StructTable.TryGetValue(varDecl.Type, out var structDecl) &&
+                        ma.Member is IdentifierExprNode mId)
+                    {
+
+                        var field = structDecl.Fields.FirstOrDefault(f => f.Name == mId.Name);
+
+                        // float or int
+
+                        fmt = field?.Type == "f32" ? "%.2f" : "%d";
+
+
+
+                    }
+                    else
+                    {
+                        Console.WriteLine("value not found ");
+                    }
+
+                        str += fmt;
+
+
+                }
+                else if (secondArg is IdentifierExprNode id)
+                {
+                    string fmt = "%d";
+
+                    // float or int
+                    fmt = id?.Type == "f32" ? "%.2f" : "%d";
+
+
+
+
+                    str += fmt;
+                }
 
                 str += "\\n\"";
             }
@@ -223,17 +374,60 @@ class CodeGen
         // string str = $"{fnCall.Name}({fnCall.Arguments});";
 
         /*         foreach(var arg in fnCall.Arguments){
-        
+
                 str += arg;
                 }
                 str += ")";
          */
-        return $"{fnCall.Name}({fnCall.Arguments.ToString()})";
+        return $"{fnCall.Name}({string.Join(", ",  fnCall.Arguments
+        .Select(arg => (arg as NumberLiteralExpr)?.Value))})";
     }
+
+    
 
     public string GenMemberAccess(MemberAccessNode memberAccess)
     {
         string targetValue = (memberAccess.Target as IdentifierExprNode).Name;
-        return $"{targetValue}.{memberAccess.Member}";
+        return $"{targetValue}.{memberAccess.Member?.Name}";
+    }
+
+    /* Rigidbody rb  = {
+        .pos = vec3(0,0,0),
+        .vel = vec3(0,0,1),
+        .mass = 1500
+        };
+     */
+    public string GenStructInit(StructInitNode structInit)
+    {
+        string str = "{";
+
+
+        int index = 0;
+
+        foreach (var f in structInit.Fields)
+        {
+
+            if (f != null)
+            {
+
+                int last = structInit.Fields.Count - 1;
+
+                if (index < last)
+                {
+
+                    str += GenFieldValue(f, true);
+                }
+                else
+                {
+                    str += GenFieldValue(f, false);
+
+                }
+                index++;
+            }
+        }
+
+        str += "};";
+
+        return str;
     }
 }

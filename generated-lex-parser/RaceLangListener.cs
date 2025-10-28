@@ -72,16 +72,6 @@ public interface IRaceLangListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitImport_stmt([NotNull] RaceLangParser.Import_stmtContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="RaceLangParser.top_level"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterTop_level([NotNull] RaceLangParser.Top_levelContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="RaceLangParser.top_level"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitTop_level([NotNull] RaceLangParser.Top_levelContext context);
-	/// <summary>
 	/// Enter a parse tree produced by <see cref="RaceLangParser.top_level_item"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -111,6 +101,36 @@ public interface IRaceLangListener : IParseTreeListener {
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	void ExitField_decl([NotNull] RaceLangParser.Field_declContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="RaceLangParser.enum_decl"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterEnum_decl([NotNull] RaceLangParser.Enum_declContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="RaceLangParser.enum_decl"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitEnum_decl([NotNull] RaceLangParser.Enum_declContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="RaceLangParser.enum_member"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterEnum_member([NotNull] RaceLangParser.Enum_memberContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="RaceLangParser.enum_member"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitEnum_member([NotNull] RaceLangParser.Enum_memberContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="RaceLangParser.type_alias"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterType_alias([NotNull] RaceLangParser.Type_aliasContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="RaceLangParser.type_alias"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitType_alias([NotNull] RaceLangParser.Type_aliasContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="RaceLangParser.type"/>.
 	/// </summary>
@@ -211,6 +231,16 @@ public interface IRaceLangListener : IParseTreeListener {
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	void ExitField_value([NotNull] RaceLangParser.Field_valueContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="RaceLangParser.extern_fn"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterExtern_fn([NotNull] RaceLangParser.Extern_fnContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="RaceLangParser.extern_fn"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitExtern_fn([NotNull] RaceLangParser.Extern_fnContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="RaceLangParser.function_decl"/>.
 	/// </summary>
@@ -472,6 +502,18 @@ public interface IRaceLangListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitIdExpr([NotNull] RaceLangParser.IdExprContext context);
 	/// <summary>
+	/// Enter a parse tree produced by the <c>TypeCtor</c>
+	/// labeled alternative in <see cref="RaceLangParser.primary_expr"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTypeCtor([NotNull] RaceLangParser.TypeCtorContext context);
+	/// <summary>
+	/// Exit a parse tree produced by the <c>TypeCtor</c>
+	/// labeled alternative in <see cref="RaceLangParser.primary_expr"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTypeCtor([NotNull] RaceLangParser.TypeCtorContext context);
+	/// <summary>
 	/// Enter a parse tree produced by the <c>ArrayExpr</c>
 	/// labeled alternative in <see cref="RaceLangParser.primary_expr"/>.
 	/// </summary>
@@ -507,6 +549,16 @@ public interface IRaceLangListener : IParseTreeListener {
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	void ExitParenExpr([NotNull] RaceLangParser.ParenExprContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="RaceLangParser.type_constructor"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterType_constructor([NotNull] RaceLangParser.Type_constructorContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="RaceLangParser.type_constructor"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitType_constructor([NotNull] RaceLangParser.Type_constructorContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="RaceLangParser.literal"/>.
 	/// </summary>

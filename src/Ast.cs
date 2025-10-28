@@ -10,13 +10,22 @@ abstract class ExprNode : AstNode { }
 
 class ProgramNode : AstNode
 {
-    public List<AstNode> Items { get; set; } = new();
+    public List<ModuleNode> Items { get; set; } = new();
 }
 
-class TopLevelNode : AstNode
+
+class ImportNode : AstNode
 {
-    public List<AstNode> Items { get; set; } = new();
+    public string ModuleName;
 }
+
+class ModuleNode : AstNode
+{
+    public string Name;
+    public List<TopLevelNode> Items { get; set; } = new();
+}
+
+abstract class TopLevelNode : AstNode{}
 
 // --- Literals ---
 class LiteralExpr : ExprNode
@@ -47,8 +56,43 @@ class ParenExpr : ExprNode { }
 class IdentifierExprNode : ExprNode
 {
     public string Name { get; set; }
-    public string ID { get; set; }
+    public string Type { get; set; }
+    public string Value { get; set; }
+
 }
+
+class ExternFnNode : TopLevelNode
+{
+    public string Name { get; set; } = "";
+    public List<ParamNode> Parameters { get; } = new();
+    public TypeNode ReturnType { get; set; } = null!;
+}
+
+class TypeAliasNode : TopLevelNode
+{
+    public string Name { get; set; } = "";
+    public TypeNode AliasedType { get; set; } = null!;
+}
+
+class EnumNode : TopLevelNode
+{
+    public string Name { get; set; } = "";
+    public List<EnumMemberNode> Members { get; } = new();
+}
+
+class EnumMemberNode : AstNode
+{
+    public string Name { get; set; } = "";
+    public string? Value { get; set; } // może być NUMBER lub null
+}
+
+
+class TypeCtorNode : ExprNode
+{
+    public string Type { get; set; }
+    public List<ExprNode> Arguments { get; } = new();
+}
+
 
 // --- Unary Expressions ---
 class UnaryExprNode : ExprNode
@@ -73,7 +117,7 @@ class PostfixExprNode : ExprNode
 }
 
 // --- Instances ---
-abstract class InstanceNode : AstNode
+abstract class InstanceNode : TopLevelNode
 {
     public string Kind { get; set; }
     public string Name { get; set; }
@@ -91,6 +135,7 @@ class RaceInstanceNode : InstanceNode { }
 class FieldValueNode : AstNode
 {
     public string Name { get; set; }
+    public string Type { get; set; }
     public ExprNode ValueNode { get; set; }
 }
 
@@ -126,7 +171,7 @@ class FieldDeclNode : AstNode
 class FnDeclNode : TopLevelNode
 {
     public string Name { get; set; }
-    public List<AstNode>? Params { get; set; } = new();
+    public List<ParamNode>? Params { get; set; } = new();
     public List<StatementNode>? Statements { get; set; } = new();
     public string? Type { get; set; }
 }
@@ -137,7 +182,7 @@ class VarDeclNode : StatementNode
     public string Name { get; set; }
     public string Type { get; set; }
     public bool IsMutable { get; set; }
-    public LiteralExpr? Initializer { get; set; }
+    public ExprNode? Initializer { get; set; }
 }
 
 // --- Assignments ---
@@ -206,16 +251,7 @@ class ComponentListNode : AstNode
     public List<AstNode> Components { get; set; } = new();
 }
 
-class ImportNode : AstNode
-{
-    public string ModuleName;
-}
 
-class ModuleNode : AstNode
-{
-    public string Name;
-    public List<AstNode> Items { get; set; } = new();
-}
 
 class ShaderDeclNode : AstNode
 {
@@ -246,7 +282,7 @@ class TypeNode : AstNode
 
 class ParamListNode : AstNode
 {
-    public List<AstNode> Params { get; set; } = new();
+    public List<ParamNode> Params { get; set; } = new();
 }
 
 class PostfixOpNode : AstNode
@@ -254,23 +290,23 @@ class PostfixOpNode : AstNode
     public string Text;
 }
 
-class StructInitNode : AstNode
+class StructInitNode : ExprNode
 {
     public string TypeName;
-    public List<AstNode> Fields { get; set; } = new();
+    public List<FieldValueNode> Fields { get; set; } = new();
 }
 
 class MemberAccessNode : ExprNode
 {
     public ExprNode Target { get; set; }
-    public string Member { get; set; }
+    public IdentifierExprNode Member { get; set; }
 }
 
 class FunctionCallNode : ExprNode
 {
     public string Name { get; set; }
 
-    public List<ExprNode> Arguments { get; set; } = new();
+    public List<AstNode> Arguments { get; set; } = new();
 
     public override string ToString()
     {

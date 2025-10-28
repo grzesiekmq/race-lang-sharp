@@ -85,18 +85,6 @@ public partial class RaceLangBaseListener : IRaceLangListener {
 	/// <param name="context">The parse tree.</param>
 	public virtual void ExitImport_stmt([NotNull] RaceLangParser.Import_stmtContext context) { }
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="RaceLangParser.top_level"/>.
-	/// <para>The default implementation does nothing.</para>
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	public virtual void EnterTop_level([NotNull] RaceLangParser.Top_levelContext context) { }
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="RaceLangParser.top_level"/>.
-	/// <para>The default implementation does nothing.</para>
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	public virtual void ExitTop_level([NotNull] RaceLangParser.Top_levelContext context) { }
-	/// <summary>
 	/// Enter a parse tree produced by <see cref="RaceLangParser.top_level_item"/>.
 	/// <para>The default implementation does nothing.</para>
 	/// </summary>
@@ -132,6 +120,42 @@ public partial class RaceLangBaseListener : IRaceLangListener {
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	public virtual void ExitField_decl([NotNull] RaceLangParser.Field_declContext context) { }
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="RaceLangParser.enum_decl"/>.
+	/// <para>The default implementation does nothing.</para>
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	public virtual void EnterEnum_decl([NotNull] RaceLangParser.Enum_declContext context) { }
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="RaceLangParser.enum_decl"/>.
+	/// <para>The default implementation does nothing.</para>
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	public virtual void ExitEnum_decl([NotNull] RaceLangParser.Enum_declContext context) { }
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="RaceLangParser.enum_member"/>.
+	/// <para>The default implementation does nothing.</para>
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	public virtual void EnterEnum_member([NotNull] RaceLangParser.Enum_memberContext context) { }
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="RaceLangParser.enum_member"/>.
+	/// <para>The default implementation does nothing.</para>
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	public virtual void ExitEnum_member([NotNull] RaceLangParser.Enum_memberContext context) { }
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="RaceLangParser.type_alias"/>.
+	/// <para>The default implementation does nothing.</para>
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	public virtual void EnterType_alias([NotNull] RaceLangParser.Type_aliasContext context) { }
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="RaceLangParser.type_alias"/>.
+	/// <para>The default implementation does nothing.</para>
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	public virtual void ExitType_alias([NotNull] RaceLangParser.Type_aliasContext context) { }
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="RaceLangParser.type"/>.
 	/// <para>The default implementation does nothing.</para>
@@ -252,6 +276,18 @@ public partial class RaceLangBaseListener : IRaceLangListener {
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	public virtual void ExitField_value([NotNull] RaceLangParser.Field_valueContext context) { }
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="RaceLangParser.extern_fn"/>.
+	/// <para>The default implementation does nothing.</para>
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	public virtual void EnterExtern_fn([NotNull] RaceLangParser.Extern_fnContext context) { }
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="RaceLangParser.extern_fn"/>.
+	/// <para>The default implementation does nothing.</para>
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	public virtual void ExitExtern_fn([NotNull] RaceLangParser.Extern_fnContext context) { }
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="RaceLangParser.function_decl"/>.
 	/// <para>The default implementation does nothing.</para>
@@ -561,6 +597,20 @@ public partial class RaceLangBaseListener : IRaceLangListener {
 	/// <param name="context">The parse tree.</param>
 	public virtual void ExitIdExpr([NotNull] RaceLangParser.IdExprContext context) { }
 	/// <summary>
+	/// Enter a parse tree produced by the <c>TypeCtor</c>
+	/// labeled alternative in <see cref="RaceLangParser.primary_expr"/>.
+	/// <para>The default implementation does nothing.</para>
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	public virtual void EnterTypeCtor([NotNull] RaceLangParser.TypeCtorContext context) { }
+	/// <summary>
+	/// Exit a parse tree produced by the <c>TypeCtor</c>
+	/// labeled alternative in <see cref="RaceLangParser.primary_expr"/>.
+	/// <para>The default implementation does nothing.</para>
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	public virtual void ExitTypeCtor([NotNull] RaceLangParser.TypeCtorContext context) { }
+	/// <summary>
 	/// Enter a parse tree produced by the <c>ArrayExpr</c>
 	/// labeled alternative in <see cref="RaceLangParser.primary_expr"/>.
 	/// <para>The default implementation does nothing.</para>
@@ -602,6 +652,18 @@ public partial class RaceLangBaseListener : IRaceLangListener {
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	public virtual void ExitParenExpr([NotNull] RaceLangParser.ParenExprContext context) { }
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="RaceLangParser.type_constructor"/>.
+	/// <para>The default implementation does nothing.</para>
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	public virtual void EnterType_constructor([NotNull] RaceLangParser.Type_constructorContext context) { }
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="RaceLangParser.type_constructor"/>.
+	/// <para>The default implementation does nothing.</para>
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	public virtual void ExitType_constructor([NotNull] RaceLangParser.Type_constructorContext context) { }
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="RaceLangParser.literal"/>.
 	/// <para>The default implementation does nothing.</para>

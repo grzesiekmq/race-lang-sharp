@@ -57,12 +57,6 @@ public interface IRaceLangVisitor<Result> : IParseTreeVisitor<Result> {
 	/// <return>The visitor result.</return>
 	Result VisitImport_stmt([NotNull] RaceLangParser.Import_stmtContext context);
 	/// <summary>
-	/// Visit a parse tree produced by <see cref="RaceLangParser.top_level"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	/// <return>The visitor result.</return>
-	Result VisitTop_level([NotNull] RaceLangParser.Top_levelContext context);
-	/// <summary>
 	/// Visit a parse tree produced by <see cref="RaceLangParser.top_level_item"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -80,6 +74,24 @@ public interface IRaceLangVisitor<Result> : IParseTreeVisitor<Result> {
 	/// <param name="context">The parse tree.</param>
 	/// <return>The visitor result.</return>
 	Result VisitField_decl([NotNull] RaceLangParser.Field_declContext context);
+	/// <summary>
+	/// Visit a parse tree produced by <see cref="RaceLangParser.enum_decl"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	/// <return>The visitor result.</return>
+	Result VisitEnum_decl([NotNull] RaceLangParser.Enum_declContext context);
+	/// <summary>
+	/// Visit a parse tree produced by <see cref="RaceLangParser.enum_member"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	/// <return>The visitor result.</return>
+	Result VisitEnum_member([NotNull] RaceLangParser.Enum_memberContext context);
+	/// <summary>
+	/// Visit a parse tree produced by <see cref="RaceLangParser.type_alias"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	/// <return>The visitor result.</return>
+	Result VisitType_alias([NotNull] RaceLangParser.Type_aliasContext context);
 	/// <summary>
 	/// Visit a parse tree produced by <see cref="RaceLangParser.type"/>.
 	/// </summary>
@@ -140,6 +152,12 @@ public interface IRaceLangVisitor<Result> : IParseTreeVisitor<Result> {
 	/// <param name="context">The parse tree.</param>
 	/// <return>The visitor result.</return>
 	Result VisitField_value([NotNull] RaceLangParser.Field_valueContext context);
+	/// <summary>
+	/// Visit a parse tree produced by <see cref="RaceLangParser.extern_fn"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	/// <return>The visitor result.</return>
+	Result VisitExtern_fn([NotNull] RaceLangParser.Extern_fnContext context);
 	/// <summary>
 	/// Visit a parse tree produced by <see cref="RaceLangParser.function_decl"/>.
 	/// </summary>
@@ -295,6 +313,13 @@ public interface IRaceLangVisitor<Result> : IParseTreeVisitor<Result> {
 	/// <return>The visitor result.</return>
 	Result VisitIdExpr([NotNull] RaceLangParser.IdExprContext context);
 	/// <summary>
+	/// Visit a parse tree produced by the <c>TypeCtor</c>
+	/// labeled alternative in <see cref="RaceLangParser.primary_expr"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	/// <return>The visitor result.</return>
+	Result VisitTypeCtor([NotNull] RaceLangParser.TypeCtorContext context);
+	/// <summary>
 	/// Visit a parse tree produced by the <c>ArrayExpr</c>
 	/// labeled alternative in <see cref="RaceLangParser.primary_expr"/>.
 	/// </summary>
@@ -315,6 +340,12 @@ public interface IRaceLangVisitor<Result> : IParseTreeVisitor<Result> {
 	/// <param name="context">The parse tree.</param>
 	/// <return>The visitor result.</return>
 	Result VisitParenExpr([NotNull] RaceLangParser.ParenExprContext context);
+	/// <summary>
+	/// Visit a parse tree produced by <see cref="RaceLangParser.type_constructor"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	/// <return>The visitor result.</return>
+	Result VisitType_constructor([NotNull] RaceLangParser.Type_constructorContext context);
 	/// <summary>
 	/// Visit a parse tree produced by <see cref="RaceLangParser.literal"/>.
 	/// </summary>

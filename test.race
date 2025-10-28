@@ -12,17 +12,37 @@ struct Engine {
     torque: f32;
 }
 
+struct RigidBody {
+    pos: vec3;
+    vel: vec3;
+    mass: f32;
+}
+
 
 // engine instance
 
- engine myEngine {
+engine myEngine {
     horsepower: 450;
     torque: 550.5;
+    
+}
 
- }
 
 // print engine params
 fn main() -> void{
+    
+    
+    // test(0,1,2);
+    // vec3(0.0,5.0,10.0);
+
+    // rigidbody instance is struct init in var decl
+    
+    let rb : RigidBody = RigidBody{
+        pos: vec3(0.0, 0.0, 0.0),
+        vel: vec3(0.0, 0.0, 1.0),
+        mass: 1500.5kg
+    };
+
     // var decl
     let torque : i32 = 500Nm;
     // let result : string = myEngine.horsepower + myEngine.torque;
@@ -32,6 +52,8 @@ fn main() -> void{
 
     println("HP: ", myEngine.horsepower);
     println("engine torque: ", myEngine.torque);
+
+    println("rb mass: ", rb.mass);
 }
 
 

@@ -7,6 +7,9 @@ using Antlr4.Runtime;
 using Antlr4.Runtime.Tree;
 using Generated;
 
+using LLVMSharp;
+using LLVMSharp.Interop;
+
 class Program
 {
     static void PrintTree(IParseTree tree, Parser parser, string indent = "", bool last = true)
@@ -74,10 +77,10 @@ class Program
         Console.WriteLine($"Binary created: {outputFile}");
     }
 
-    static void Main(string[] args)
+    static int Main(string[] args)
     {
         var sb = new StringBuilder();
-        var inputFile = args[0];
+        var inputFile = args[0] ?? "hello.race";
         var input = new AntlrFileStream(inputFile);
 
         var lexer = new RaceLangLexer(input);
@@ -86,13 +89,44 @@ class Program
 
         var parser = new RaceLangParser(tokens);
 
-        // var tree = parser.program();
+        var tree = parser.program();
 
-        var tree = parser.top_level();
+        // var tree = parser.module();
 
         var visitor = new AstVisitor();
 
-        var codegen = new CodeGen();
+
+        // LLVM hello racelang
+        var context = LLVMContextRef.Create();
+        var module = context.CreateModuleWithName("Race");
+
+        var builder = context.CreateBuilder();
+
+        // var fnType = LLVMTypeRef.CreateFunction(LLVMTypeRef.Void, []);
+
+        // var main = module.AddFunction("main", fnType);
+
+        // var entry = main.AppendBasicBlock("entry");
+
+        // builder.PositionAtEnd(entry);
+
+        // var type = LLVMTypeRef.CreateFunction(LLVMTypeRef.Int32, [LLVMTypeRef.CreatePointer(LLVMTypeRef.Int8, 0)], true);
+
+        // var printf = module.AddFunction("printf", type);
+
+        // var msg = builder.BuildGlobalStringPtr("Hello LLVM\n", "msg");
+
+        // builder.BuildCall2(type, printf, [msg]);
+
+        // builder.BuildRetVoid();
+
+
+
+        // codegen is codegen C or llvm
+
+        // var codegen = new CodeGenC();
+
+        var codegen = new CodeGenLLVM();
 
         // Console.WriteLine(tree.ToStringTree());
 
@@ -106,67 +140,82 @@ class Program
             Console.WriteLine($"{t.Text} : {t.Type}");
         }
         */
-        var topLevel = visitor.Visit(tree) as TopLevelNode;
+        var program = visitor.Visit(tree) as ProgramNode;
+
+
 
         Console.WriteLine("AST ----------------------------");
-        AstPrinter.Print(topLevel);
+        AstPrinter.Print(program);
         Console.WriteLine("AST end -------------------------");
 
-        Console.WriteLine("node " + topLevel);
 
-        // top level items
 
-        foreach (var node in topLevel.Items)
+
+
+
+        foreach (var mod in program.Items)
         {
-            if (node != null)
-            {
-                if (node is StructDeclNode structDecl)
+            foreach (var node in mod.Items)
+                if (node != null)
                 {
-                    string item = codegen.GenStructDecl(structDecl);
-                    sb.AppendLine(item);
-                }
-                else if (node is EngineInstanceNode engineInstance)
-                {
-                    string item = codegen.GenEngineInstance(engineInstance);
-                    // Console.WriteLine("item " + item);
-                    sb.AppendLine(item);
-                }
-                else if (node is FnDeclNode fnDecl)
-                {
-                    string fnCode = codegen.GenFnDecl(fnDecl);
+                    if (node is StructDeclNode structDecl)
+                    {
+                        var item = codegen.GenStructDecl(structDecl);
 
-                    sb.AppendLine(fnCode);
+
+                        // sb.AppendLine(item);
+                    }
+                    else if (node is EngineInstanceNode engineInstance)
+                    {
+                        var item = codegen.GenEngineInstance(engineInstance, module, builder);
+
+                        // Console.WriteLine("engine instance " + item);
+                        // sb.AppendLine(item);
+                    }
+                    else if (node is FnDeclNode fnDecl)
+                    {
+                        Console.WriteLine("generating fndecl");
+
+                        codegen.GenFnDecl(fnDecl, module, context);
+
+
+
+                        // sb.AppendLine(fnCode);
+                    }
+
+                    else
+                    {
+                        Console.WriteLine("fix codegen");
+                    }
+
+
+
+
+
                 }
-            }
-            else
-            {
-                Console.WriteLine("node is null!");
-            }
+                else
+                {
+                    Console.WriteLine("node is null!");
+                }
         }
 
-        // var addSub = (BinaryExprNode) visitor.Visit(expression);
-        //  var left = (NumberLiteralExpr) addSub.Left;
-        //  var op = addSub.Op;
-        //  var right = (NumberLiteralExpr) addSub.Right;
 
-        //    int MapOp(string op) => op switch{
-        //         "+" => int.Parse(left.Value) + int.Parse(right.Value)
-        //     };
+        string fileName = "out.ll";
+        module.PrintToFile(fileName);
 
-        //  Console.WriteLine(  MapOp(op)  );
+        Console.WriteLine(fileName + " generated");
 
-        string MapType(string raceType) =>
-            raceType switch
-            {
-                "i32" => "int",
-                "f32" => "float",
-            };
+
+
+
+
+
 
         // string fieldsCode = string.Join("\n", structDecl.Fields.Select(f =>
         // $"{MapType(f.Type)} {f.Name};"
         // ));
         Console.WriteLine("--------------------------------");
-        Console.WriteLine("item " + sb.ToString());
+        Console.WriteLine("\n" + sb.ToString());
         Console.WriteLine("--------------------------------");
 
         // hardcoded temporarily for reference
@@ -218,25 +267,27 @@ int main() {
 
         // Console.WriteLine(code);
 
-        var cFile = "test.c";
-        var outputFile = args[2];
+        // var cFile = "test.c";
+        // var outputFile = args[2];
 
-        if (codegen.include)
-        {
-            File.WriteAllText(cFile, codegen.GenIncludeIO() + sb.ToString());
-        }
-        else
-        {
-            File.WriteAllText(cFile, sb.ToString());
-        }
+        // if (codegen.include)
+        // {
+        //     File.WriteAllText(cFile, codegen.GenIncludeIO() + sb.ToString());
+        // }
+        // else
+        // {
+        //     File.WriteAllText(cFile, sb.ToString());
+        // }
 
         // Sprawdzenie, czy plik C istnieje
-        if (!File.Exists(cFile))
-        {
-            Console.WriteLine($"File {cFile} not found!");
-            return;
-        }
+        // if (!File.Exists(cFile))
+        // {
+        //     Console.WriteLine($"File {cFile} not found!");
+        //     return;
+        // }
 
-        GccCall(cFile, outputFile);
+        // GccCall(cFile, outputFile);
+
+        return 0;
     }
 }

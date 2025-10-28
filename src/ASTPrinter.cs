@@ -8,10 +8,10 @@ public static class AstPrinter
             return;
         string indentation = indent;
 
-        if (node is TopLevelNode topLevel)
+        if (node is ModuleNode mod)
         {
             Console.WriteLine($"{indentation}TopLevelNode");
-            foreach (var item in topLevel.Items)
+            foreach (var item in mod.Items)
             {
                 Print(item, indentation + "  ");
             }

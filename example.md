@@ -101,7 +101,8 @@ fn input_poll() {
 // ----------------------
 fn main() {
     engine = Engine::new()
-    engine.run(|dt| {
+// lambda
+engine.run(|dt| {
         PhysicsStep(dt)
         render_frame(dt)
         input_poll()

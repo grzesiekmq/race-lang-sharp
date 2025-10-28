@@ -10,6 +10,9 @@ TRACK: 'track';
 RACE: 'race';
 
 FN: 'fn';
+EXTERN: 'extern';
+ENUM: 'enum';
+TYPE: 'type';
 LET: 'let';
 MUT: 'mut';
 RETURN: 'return';
@@ -23,14 +26,25 @@ IMPORT: 'import';
 MODULE: 'module';
 SHADER_AT: '@shader';
 
-BOOL: 'true' | 'false' ;
+VEC2:'vec2' ;
+VEC3:'vec3' ;
+VEC4:'vec4' ;
+
+MAT2: 'mat2';
+MAT3: 'mat3';
+MAT4: 'mat4';
+
+
+BOOL_TYPE: 'bool';
+BOOL_LITERAL: 'true' | 'false' ;
 
 STRING: '"' (~["\r\n])* '"' ;
 
 // number może mieć jednostkę (np. 1200kg)
-NUMBER: DIGITS ('.' DIGITS)? UNIT? ;
-UNIT: 'kg' | 'm' | 's' | 'Nm' | 'hp' ;
+NUMBER: DIGITS ('.' DIGITS)? ( 'kg' | 'm' | 's' | 'Nm' | 'hp' )? ;
+
 fragment DIGITS: [0-9]+ ;
+
 
 IDENTIFIER: [a-zA-Z_] [a-zA-Z0-9_]* ;
 
@@ -55,40 +69,56 @@ name_token
 program: module* EOF ;
 
 // modules / imports
-module: MODULE IDENTIFIER import_stmt* top_level+ ;
+module: MODULE IDENTIFIER import_stmt* top_level_item+ ;
 import_stmt: IMPORT IDENTIFIER ';' ;
 
 // top-level
-top_level: top_level_item+ ;
+
 top_level_item
     : struct_decl
+    | enum_decl
     | system_decl
     | car_instance
     | track_instance
     | race_instance
     | engine_instance
     | function_decl
+    | extern_fn
+    | shader_decl
+    | type_alias
     ;
 
 // structs
 struct_decl: STRUCT IDENTIFIER '{' field_decl* '}' ;
 field_decl: name_token ':' type ';' ;
 
+
+enum_decl: ENUM IDENTIFIER '{' enum_member (',' enum_member)* '}' ;
+enum_member: IDENTIFIER ('=' NUMBER)?;
+
+type_alias: TYPE IDENTIFIER '=' type ';' 
+; 
+
 // types
 type
     : 'i32'
     | 'f32'
-    | BOOL
+    | 'u32'
+    | 'u64'
+    | BOOL_TYPE
     | STRING
     | 'vec2' | 'vec3' | 'vec4'
     | 'quat'
     | IDENTIFIER // custom type
     | 'void'
+    | '*''void'
+    | '*'IDENTIFIER
+    | '[]' type
     ;
 
 // ECSystem
 system_decl
-    : 'system' IDENTIFIER '(' param_list? ')' QUERY '{' '}' (PARALLEL)? '{' statement* '}'
+    : 'system' IDENTIFIER '(' param_list? ')' QUERY '{' component_list '}' (PARALLEL)? '{' statement* '}'
     ;
 param_list: param (',' param)* ;
 param: IDENTIFIER ':' type ;
@@ -103,6 +133,9 @@ race_instance: RACE IDENTIFIER '{' field_value* '}' ;
 field_value: name_token ':' primary_expr ';' ;
 
 // functions
+
+extern_fn: EXTERN FN IDENTIFIER '(' param_list? ')' ('->' type)? ;
+
 function_decl: FN IDENTIFIER '(' param_list? ')' ('->' type)? block ;
 block: '{' statement* '}' ;
 
@@ -161,12 +194,15 @@ arg_list: expression (',' expression)* ;
 primary_expr
     : literal                # LiteralExpr
     | IDENTIFIER             # IdExpr
+    | type_constructor       # TypeCtor
     | array_expr             # ArrayExpr
     | struct_init            # StructInit
     | '(' expression ')'     # ParenExpr
     ;
 
-literal: NUMBER | STRING | BOOL ;
+type_constructor: (VEC2 | VEC3 | VEC4) '(' arg_list? ')';
+
+literal: NUMBER | STRING | BOOL_LITERAL ;
 array_expr: '[' (expression (',' expression)*)? ']' ;
 struct_init: IDENTIFIER '{' (init_field (',' init_field)*)? '}' ;
 init_field: IDENTIFIER ':' expression ;

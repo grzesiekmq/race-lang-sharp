@@ -9,6 +9,11 @@ using Generated;
 
 class AstVisitor : RaceLangBaseVisitor<AstNode>
 {
+    public static Dictionary<string, EngineInstanceNode> Instances { get; } = new();
+    public static Dictionary<string, AstNode> SymbolTable { get; } = new();
+
+    public static Dictionary<string, StructDeclNode> StructTable { get; } = new();
+
     // TODO: complete visit program
 
     // --------- Program, Module, Import -------------
@@ -16,17 +21,22 @@ class AstVisitor : RaceLangBaseVisitor<AstNode>
     {
         Console.WriteLine("visiting program");
 
+        var programNode = new ProgramNode();
+
         foreach (var module in ctx.module())
         {
-            Visit(module);
+
+           programNode.Items.Add((ModuleNode) Visit(module));
         }
-        return base.VisitProgram(ctx);
+        return programNode;
     }
     public override AstNode VisitModule(RaceLangParser.ModuleContext context)
     {
+        Console.WriteLine("visiting module");
+
         var moduleNode = new ModuleNode { Name = context.IDENTIFIER().GetText() };
-        foreach (var item in context.top_level())
-            moduleNode.Items.Add(Visit(item));
+        foreach (var item in context.top_level_item())
+            moduleNode.Items.Add((TopLevelNode) Visit(item));
         return moduleNode;
     }
     public override AstNode VisitImport_stmt(RaceLangParser.Import_stmtContext context)
@@ -36,25 +46,49 @@ class AstVisitor : RaceLangBaseVisitor<AstNode>
 
 
     // ------------ TOP LEVEL ------------
-    public override AstNode VisitTop_level(RaceLangParser.Top_levelContext ctx)
-    {
-        Console.WriteLine("visiting top level");
-
-        var topLevel = new TopLevelNode();
-        foreach (var itemCtx in ctx.top_level_item())
-        {
-            var item = Visit(itemCtx);
-
-            topLevel.Items.Add(item);
-        }
-        return topLevel;
-    }
+    
+    
 
     public override AstNode VisitTop_level_item(RaceLangParser.Top_level_itemContext ctx)
     {
         Console.WriteLine("visiting top level item");
 
-        return Visit(ctx.GetChild(0));
+        if(ctx.struct_decl() != null){
+            return Visit(ctx.struct_decl());
+        }
+        if(ctx.enum_decl() != null){
+            return Visit(ctx.enum_decl());
+        }
+        if(ctx.system_decl() != null){
+            return Visit(ctx.system_decl());
+        }
+        if(ctx.car_instance() != null){
+            return Visit(ctx.car_instance());
+        }
+        if(ctx.track_instance() != null){
+            return Visit(ctx.track_instance());
+        }
+        if(ctx.race_instance() != null){
+            return Visit(ctx.race_instance());
+        }
+        if(ctx.engine_instance() != null){
+            return Visit(ctx.engine_instance());
+        }
+        if(ctx.function_decl() != null){
+            return Visit(ctx.function_decl());
+        }
+        if(ctx.extern_fn() != null){
+            return Visit(ctx.extern_fn());
+        }
+        if(ctx.shader_decl() != null){
+            return Visit(ctx.shader_decl());
+        }
+        if(ctx.type_alias() != null){
+            return Visit(ctx.type_alias());
+        }
+
+
+        return base.VisitTop_level_item(ctx);
     }
 
     // ------------ STRUCTS ------------
@@ -86,6 +120,8 @@ class AstVisitor : RaceLangBaseVisitor<AstNode>
             // Console.WriteLine("fields count " + structDecl.Fields.Count);
         }
 
+        StructTable[structDecl.Name] = structDecl;
+
         return structDecl;
     }
 
@@ -98,7 +134,50 @@ class AstVisitor : RaceLangBaseVisitor<AstNode>
 
         // Console.WriteLine($"[DEBUG] Field parsed: {fieldDecl.Type} {fieldDecl.Name}");
 
+        SymbolTable[fieldDecl.Name] = fieldDecl;
+
+        Console.WriteLine($"[DEBUG] Adding field {fieldDecl.Name} type {fieldDecl.Type}");
+
+
         return fieldDecl;
+    }
+
+    public override AstNode VisitEnum_decl([NotNull] RaceLangParser.Enum_declContext context)
+    {
+        var enumNode = new EnumNode
+        {
+            Name = context.IDENTIFIER().GetText()
+        };
+
+        foreach (var memberCtx in context.enum_member())
+        {
+            enumNode.Members.Add((EnumMemberNode)Visit(memberCtx));
+        }
+
+        return enumNode;
+
+    }
+
+    public override AstNode VisitEnum_member([NotNull] RaceLangParser.Enum_memberContext context)
+    {
+        var member = new EnumMemberNode
+        {
+            Name = context.IDENTIFIER().GetText(),
+            Value = context.NUMBER()?.GetText() // może być null
+        };
+        return member;
+
+    }
+
+    public override AstNode VisitType_alias([NotNull] RaceLangParser.Type_aliasContext context)
+    {
+        var alias = new TypeAliasNode
+        {
+            Name = context.IDENTIFIER().GetText(),
+            AliasedType = (TypeNode)Visit(context.type())
+        };
+        return alias;
+
     }
 
     // ---------------- TYPES -------------------
@@ -164,7 +243,8 @@ class AstVisitor : RaceLangBaseVisitor<AstNode>
         }
         else if (kind == "engine")
         {
-            instanceNode = new EngineInstanceNode { Name = name };
+            instanceNode = new EngineInstanceNode { Name = name, Kind = kind };
+            Instances[instanceNode.Name] = (EngineInstanceNode)instanceNode;
         }
         else if (kind == "track")
         {
@@ -203,12 +283,40 @@ class AstVisitor : RaceLangBaseVisitor<AstNode>
         var fieldValue = new FieldValueNode
         {
             Name = ctx.name_token().GetText(),
+            Type = ctx.primary_expr().GetText().Contains('.') ? "f32" : "i32",
             ValueNode = new NumberLiteralExpr { Value = ctx.primary_expr().GetText() },
         };
         return fieldValue;
     }
 
     #endregion
+
+
+    public override AstNode VisitExtern_fn([NotNull] RaceLangParser.Extern_fnContext context)
+    {
+        var externFn = new ExternFnNode
+        {
+            Name = context.IDENTIFIER().GetText()
+        };
+
+        // parametry
+        if (context.param_list() != null)
+        {
+            foreach (var p in context.param_list().param())
+            {
+                externFn.Parameters.Add((ParamNode)Visit(p));
+            }
+        }
+
+        // typ zwracany
+        if (context.type() != null)
+        {
+            externFn.ReturnType = (TypeNode)Visit(context.type());
+        }
+
+        return externFn;
+
+    }
 
     public override AstNode VisitFunction_decl([NotNull] RaceLangParser.Function_declContext ctx)
     {
@@ -250,8 +358,11 @@ class AstVisitor : RaceLangBaseVisitor<AstNode>
                 Name = ctx.IDENTIFIER().GetText(),
                 Type = ctx.type().GetText(),
                 IsMutable = ctx.GetText().Contains("mut"),
-                Initializer = Visit(ctx.primary_expr()) as LiteralExpr,
+                Initializer = Visit(ctx.primary_expr()) as ExprNode,
             };
+
+            SymbolTable[varDecl.Name] = varDecl;
+
             return varDecl;
         }
         return base.VisitVar_decl_stmt(ctx);
@@ -398,10 +509,50 @@ class AstVisitor : RaceLangBaseVisitor<AstNode>
 
         if (ctx.IDENTIFIER() != null)
         {
-            var idExpr = new IdentifierExprNode { Name = ctx.IDENTIFIER().GetText() };
+            var idExpr = new IdentifierExprNode
+            {
+                Name = ctx.IDENTIFIER().GetText(),
+
+            };
+
+            if (SymbolTable.TryGetValue(idExpr.Name, out var node))
+            {
+                if (node is VarDeclNode decl)
+                {
+
+                    idExpr.Type = decl.Type;
+                }
+
+            }
+
+
+
             return idExpr;
         }
         return base.VisitIdExpr(ctx);
+    }
+
+    public override AstNode VisitTypeCtor([NotNull] RaceLangParser.TypeCtorContext ctx)
+    {
+        return base.VisitTypeCtor(ctx);
+    }
+
+    public override AstNode VisitType_constructor([NotNull] RaceLangParser.Type_constructorContext context)
+    {
+        var node = new TypeCtorNode
+        {
+            Type = context.VEC2()?.GetText() ??
+            context.VEC3()?.GetText() ??
+            context.VEC4()?.GetText()
+        };
+
+        foreach (var e in context?.arg_list().expression())
+        {
+            node.Arguments.Add(Visit(e) as ExprNode);
+        }
+        return node;
+
+
     }
 
     public override AstNode VisitLiteralExpr(RaceLangParser.LiteralExprContext ctx)
@@ -432,11 +583,11 @@ class AstVisitor : RaceLangBaseVisitor<AstNode>
 
             return new StringLiteralExpr { Value = ctx.STRING().GetText() };
         }
-        else if (ctx.BOOL() != null)
+        else if (ctx.BOOL_LITERAL() != null)
         {
             Console.WriteLine("visiting bool literal");
 
-            return new BoolLiteralExpr { Value = ctx.BOOL().GetText() };
+            return new BoolLiteralExpr { Value = ctx.BOOL_LITERAL().GetText() };
         }
 
         return base.VisitLiteral(ctx);
@@ -456,7 +607,10 @@ class AstVisitor : RaceLangBaseVisitor<AstNode>
                 result = new MemberAccessNode
                 {
                     Target = result,
-                    Member = op.IDENTIFIER().GetText(),
+                    Member = new IdentifierExprNode
+                    {
+                        Name = op.IDENTIFIER().GetText()
+                    },
                 };
             }
             else
@@ -472,13 +626,17 @@ class AstVisitor : RaceLangBaseVisitor<AstNode>
                     // Callee = result
                 };
 
+                Console.WriteLine("fn name " + call.Name);
+
                 if (op.arg_list() != null)
                 {
                     foreach (var e in op.arg_list().expression())
                     {
-                        var arg = Visit(e) as ExprNode;
-                        if (arg != null)
+                        if (Visit(e) is ExprNode arg)
+                        {
+
                             call.Arguments.Add(arg);
+                        }
                     }
                 }
 
@@ -572,5 +730,7 @@ class AstVisitor : RaceLangBaseVisitor<AstNode>
     {
         return new ShaderTypeNode { TypeName = context.GetText() };
     }
+
+
 
 }
